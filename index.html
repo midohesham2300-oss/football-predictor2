@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>توقعات المباريات اليومية</title>
+<style>
+  :root {
+    --bg: #0b1120; --card: #161f33; --text: #f8fafc; --muted: #94a3b8;
+    --green: #10b981; --yellow: #f59e0b; --blue: #3b82f6; --border: #27354f;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); margin: 0; padding: 14px; }
+  .container { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; padding: 12px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  header h1 { margin: 0; font-size: 1.35rem; color: var(--green); }
+  header p { margin: 6px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+  .filter-btn {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 99px; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
+  }
+  .filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .match-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; margin-bottom: 12px; cursor: pointer; transition: 0.2s;
+  }
+  .match-card:hover { border-color: var(--blue); }
+  .card-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+  .conf-badge { padding: 2px 8px; border-radius: 99px; font-weight: bold; font-size: 0.75rem; }
+  .high { background: rgba(16,185,129,0.2); color: var(--green); }
+  .med { background: rgba(245,158,11,0.2); color: var(--yellow); }
+  .teams { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .team { display: flex; align-items: center; gap: 8px; width: 42%; font-weight: 600; font-size: 0.92rem; }
+  .team img { width: 26px; height: 26px; object-fit: contain; }
+  .team.away { justify-content: flex-end; text-align: left; }
+  .vs { color: var(--muted); font-size: 0.8rem; }
+  .pick-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #0f172a; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+  }
+  .pick-name { color: var(--green); font-weight: bold; font-size: 0.88rem; }
+  .pick-odd { font-size: 0.82rem; color: var(--text); }
+  .details { display: none; margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
+  .details.open { display: block; }
+  .market-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 0.82rem; border-bottom: 1px solid #1e293b; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>⚽ توقعات المباريات اليومية (AI)</h1>
+    <p id="metaInfo">جاري تحميل البيانات...</p>
+  </header>
+
+  <div class="filters" id="leagueFilters"></div>
+  <div id="matchesList"></div>
+</div>
+
+<script>
+let allMatches = [];
+let activeLeague = 'الكل';
+
+async function loadData() {
+  try {
+    const res = await fetch('data.json?t=' + Date.now());
+    const data = await res.json();
+    allMatches = data.matches || [];
+    document.getElementById('metaInfo').innerText = `تاريخ اليوم: ${data.date}  |  آخر تحديث: ${data.updated_at}`;
+    renderFilters();
+    renderMatches();
+  } catch (e) {
+    document.getElementById('metaInfo').innerText = 'لم يتم العثور على ملف data.json بعد.';
+    document.getElementById('matchesList').innerHTML = '<div class="empty">شغّل السكربت أولاً لتوليد مباريات اليوم.</div>';
+  }
+}
+
+function renderFilters() {
+  const leagues = ['الكل', ...new Set(allMatches.map(m => m.league))];
+  const box = document.getElementById('leagueFilters');
+  box.innerHTML = '';
+  leagues.forEach(l => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (l === activeLeague ? ' active' : '');
+    btn.innerText = l;
+    btn.onclick = () => { activeLeague = l; renderFilters(); renderMatches(); };
+    box.appendChild(btn);
+  });
+}
+
+function renderMatches() {
+  const list = document.getElementById('matchesList');
+  const filtered = activeLeague === 'الكل' ? allMatches : allMatches.filter(m => m.league === activeLeague);
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty">لا توجد مباريات في هذا القسم اليوم.</div>';
+    return;
+  }
+  list.innerHTML = '';
+  filtered.forEach(m => {
+    const confClass = m.confidence >= 65 ? 'high' : 'med';
+    const card = document.createElement('div');
+    card.className = 'match-card';
+    card.onclick = () => card.querySelector('.details').classList.toggle('open');
+
+    const marketsHtml = m.all_markets.map(mk =>
+      `<div class="market-row"><span>${mk.name}</span><span>${mk.prob}% | أود عادل: ${mk.odd}</span></div>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="card-top">
+        <span>🕒 ${m.time} • ${m.league}</span>
+        <span class="conf-badge ${confClass}">ثقة ${m.confidence}%</span>
+      </div>
+      <div class="teams">
+        <div class="team"><img src="${m.home_logo}" onerror="this.style.display='none'"><span>${m.home}</span></div>
+        <span class="vs">VS</span>
+        <div class="team away"><span>${m.away}</span><img src="${m.away_logo}" onerror="this.style.display='none'"></div>
+      </div>
+      <div class="pick-bar">
+        <span class="pick-name">★ ${m.best_pick}</span>
+        <span class="pick-odd">أود عادل: <strong>${m.fair_odd}</strong></span>
+      </div>
+      <div class="details">
+        <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">
+          أهداف متوقعة (xG): ${m.home} (${m.xg_home}) - ${m.away} (${m.xg_away}) | النتيجة الأقرب: <strong>${m.top_score}</strong>
+        </div>
+        ${marketsHtml}
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+loadData();
+</script>
+</body>
+</html>
