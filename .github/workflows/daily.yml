@@ -8,7 +8,6 @@ on:
 permissions:
   contents: write
 
-
 jobs:
   predict:
     runs-on: ubuntu-latest
@@ -23,8 +22,8 @@ jobs:
         run: python fetch_and_predict.py
       - name: Commit and Push data.json
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git commit -m "Update daily predictions" || exit 0
+          git diff --staged --quiet || git commit -m "Update daily predictions"
           git push
