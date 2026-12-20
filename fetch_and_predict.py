@@ -4,7 +4,11 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 
 CAIRO_TZ = timezone(timedelta(hours=2))
-TODAY = datetime.now(CAIRO_TZ).strftime("%Y-%m-%d")
+NOW = datetime.now(CAIRO_TZ)
+DATES_TO_TRY = [
+    NOW.strftime("%Y-%m-%d"),
+    (NOW + timedelta(days=1)).strftime("%Y-%m-%d"),
+]
 
 FREE_LEAGUES = {
     "4328": "الدوري الإنجليزي",
@@ -13,6 +17,7 @@ FREE_LEAGUES = {
     "4331": "الدوري الألماني",
     "4334": "الدوري الفرنسي",
     "4480": "دوري أبطال أوروبا",
+    "4481": "الدوري الأوروبي",
 }
 
 
@@ -84,58 +89,101 @@ def calculate_markets(l_home, l_away):
 
 def main():
     results = []
+    seen_ids = set()
+    used_date = DATES_TO_TRY[0]
 
-    for league_id, league_name in FREE_LEAGUES.items():
-        url = f"https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d={TODAY}&l={league_id}"
-        try:
-            data = fetch_json(url)
-            events = data.get("events") or []
-        except Exception:
-            events = []
+    for day in DATES_TO_TRY:
+        for league_id, league_name in FREE_LEAGUES.items():
+            url = f"https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d={day}&l={league_id}"
+            try:
+                data = fetch_json(url)
+                events = data.get("events") or []
+            except Exception:
+                events = []
 
-        for ev in events:
+            for ev in events:
+                eid = ev.get("idEvent")
+                if eid in seen_ids:
+                    continue
+                home = ev.get("strHomeTeam") or ""
+                away = ev.get("strAwayTeam") or ""
+                if not home or not away:
+                    continue
+
+                seen_ids.add(eid)
+                raw_time = ev.get("strTime") or ""
+                match_time = raw_time[:5]
+                l_home, l_away = 1.55, 1.20
+                calc = calculate_markets(l_home, l_away)
+
+                results.append({
+                    "id": eid,
+                    "date": day,
+                    "time": match_time,
+                    "league": league_name,
+                    "home": home,
+                    "away": away,
+                    "home_logo": ev.get("strHomeTeamBadge") or "",
+                    "away_logo": ev.get("strAwayTeamBadge") or "",
+                    "xg_home": l_home,
+                    "xg_away": l_away,
+                    **calc,
+                })
+                if len(results) >= 12:
+                    break
             if len(results) >= 12:
                 break
-            home = ev.get("strHomeTeam") or ""
-            away = ev.get("strAwayTeam") or ""
-            if not home or not away:
-                continue
-
-            raw_time = ev.get("strTime") or ""
-            match_time = raw_time[:5]
-
-            l_home, l_away = 1.55, 1.20
-            calc = calculate_markets(l_home, l_away)
-
-            results.append({
-                "id": ev.get("idEvent"),
-                "time": match_time,
-                "league": league_name,
-                "home": home,
-                "away": away,
-                "home_logo": ev.get("strHomeTeamBadge") or "",
-                "away_logo": ev.get("strAwayTeamBadge") or "",
-                "xg_home": l_home,
-                "xg_away": l_away,
-                **calc,
-            })
-
-        if len(results) >= 12:
+        if results:
+            used_date = day
             break
 
     if not results:
-        try:
-            with open("data.json", "r", encoding="utf-8") as f:
-                existing = json.load(f)
-            if existing.get("matches"):
-                print("لا توجد مباريات جديدة اليوم؛ تم الإبقاء على data.json الحالي.")
-                return
-        except Exception:
-            pass
+        for league_id, league_name in FREE_LEAGUES.items():
+            url = f"https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id={league_id}"
+            try:
+                data = fetch_json(url)
+                events = data.get("events") or []
+            except Exception:
+                events = []
+
+            for ev in events[:3]:
+                eid = ev.get("idEvent")
+                if eid in seen_ids:
+                    continue
+                home = ev.get("strHomeTeam") or ""
+                away = ev.get("strAwayTeam") or ""
+                if not home or not away:
+                    continue
+                seen_ids.add(eid)
+                ev_date = ev.get("dateEvent") or DATES_TO_TRY[0]
+                match_time = (ev.get("strTime") or "")[:5]
+                l_home, l_away = 1.55, 1.20
+                calc = calculate_markets(l_home, l_away)
+                results.append({
+                    "id": eid,
+                    "date": ev_date,
+                    "time": match_time,
+                    "league": league_name,
+                    "home": home,
+                    "away": away,
+                    "home_logo": ev.get("strHomeTeamBadge") or "",
+                    "away_logo": ev.get("strAwayTeamBadge") or "",
+                    "xg_home": l_home,
+                    "xg_away": l_away,
+                    **calc,
+                })
+                if len(results) >= 12:
+                    break
+            if len(results) >= 12:
+                break
+
+    if not results:
+        print("لا توجد مباريات متاحة حالياً.")
+        return
 
     output = {
-        "updated_at": datetime.now(CAIRO_TZ).strftime("%Y-%m-%d %H:%M:%S"),
-        "date": TODAY,
+        "updated_at": NOW.strftime("%Y-%m-%d %H:%M:%S"),
+        "date": used_date,
         "matches": results,
     }
 
