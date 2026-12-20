@@ -218,5 +218,27 @@
     "confidence": 67.1,
     "fair_odd": 1.49,
     "min_value_odd": 1.58
+  },
+  {
+    "id": "fd_560701",
+    "date": "2026-12-21",
+    "league": "الدوري الإنجليزي",
+    "match": "Chelsea FC vs Aston Villa FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 77.2,
+    "fair_odd": 1.3,
+    "min_value_odd": 1.38
+  },
+  {
+    "id": "fd_564788",
+    "date": "2026-12-21",
+    "league": "الدوري الإسباني",
+    "match": "Athletic Club vs Real Betis Balompié",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 75.2,
+    "fair_odd": 1.33,
+    "min_value_odd": 1.41
   }
 ]
