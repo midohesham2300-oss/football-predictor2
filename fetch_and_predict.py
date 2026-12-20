@@ -1,3 +1,4 @@
+import hashlib
 import json
 import math
 import os
@@ -9,6 +10,8 @@ NOW = datetime.now(CAIRO_TZ)
 TODAY = NOW.strftime("%Y-%m-%d")
 TOMORROW = (NOW + timedelta(days=1)).strftime("%Y-%m-%d")
 
+MAX_MATCHES = 40
+
 THESPORTSDB_LEAGUES = {
     "4328": "الدوري الإنجليزي",
     "4335": "الدوري الإسباني",
@@ -17,6 +20,11 @@ THESPORTSDB_LEAGUES = {
     "4334": "الدوري الفرنسي",
     "4480": "دوري أبطال أوروبا",
     "4481": "الدوري الأوروبي",
+    "5071": "دوري المؤتمر الأوروبي",
+    "4618": "دوري أبطال أفريقيا",
+    "4937": "كأس الكونفدرالية الأفريقية",
+    "4429": "كأس العالم",
+    "4370": "تصفيات / مباريات المنتخبات",
 }
 
 FOOTBALL_DATA_COMPETITIONS = {
@@ -26,6 +34,8 @@ FOOTBALL_DATA_COMPETITIONS = {
     "BL1": "الدوري الألماني",
     "FL1": "الدوري الفرنسي",
     "CL": "دوري أبطال أوروبا",
+    "EC": "بطولة أوروبا للمنتخبات",
+    "WC": "كأس العالم",
 }
 
 
@@ -42,7 +52,21 @@ def poisson(k, lam):
     return (math.pow(lam, k) * math.exp(-lam)) / math.factorial(k)
 
 
-def calculate_markets(l_home, l_away):
+def estimate_lambdas(match_id, league_name):
+    digest = hashlib.md5(f"{match_id}:{league_name}".encode("utf-8")).digest()
+    h_shift = (digest[0] / 255.0 - 0.5) * 0.55
+    a_shift = (digest[1] / 255.0 - 0.5) * 0.45
+
+    high_scoring = any(k in league_name for k in ["أبطال", "الأوروبي", "الألماني", "العالم"])
+    base_h = 1.65 if high_scoring else 1.48
+    base_a = 1.25 if high_scoring else 1.12
+
+    l_home = max(0.75, min(2.6, round(base_h + h_shift, 2)))
+    l_away = max(0.55, min(2.2, round(base_a + a_shift, 2)))
+    return l_home, l_away
+
+
+def calculate_markets(l_home, l_away, home, away):
     p_h = p_d = p_a = o15 = o25 = o35 = btts = 0.0
     scores = []
 
@@ -84,7 +108,24 @@ def calculate_markets(l_home, l_away):
     ]
 
     markets.sort(key=lambda x: x["prob"], reverse=True)
+
     best = markets[0]
+    if best["name"] == "أكثر من 1.5 هدف" and len(markets) > 1:
+        runner_up = markets[1]
+        if (best["prob"] - runner_up["prob"]) < 0.12:
+            best = runner_up
+
+    est_shots_home = round(l_home * 7.8, 1)
+    est_shots_away = round(l_away * 6.9, 1)
+
+    player_props_estimate = {
+        "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
+        "team_shots_estimate": {home: est_shots_home, away: est_shots_away},
+        "suggested_lines": [
+            f"تسديدات {home} على المرمى: متوقع {max(2.5, round(l_home * 2.7, 1))}+",
+            f"تسديدات {away} على المرمى: متوقع {max(2.0, round(l_away * 2.4, 1))}+",
+        ],
+    }
 
     return {
         "best_pick": best["name"],
@@ -95,12 +136,13 @@ def calculate_markets(l_home, l_away):
             {"name": m["name"], "prob": round(m["prob"] * 100, 1)}
             for m in markets
         ],
+        "player_props_estimate": player_props_estimate,
     }
 
 
 def build_match(match_id, date_str, time_str, league_name, home, away, home_logo="", away_logo=""):
-    l_home, l_away = 1.55, 1.20
-    calc = calculate_markets(l_home, l_away)
+    l_home, l_away = estimate_lambdas(match_id, league_name)
+    calc = calculate_markets(l_home, l_away, home, away)
     return {
         "id": match_id,
         "date": date_str,
@@ -129,7 +171,7 @@ def fetch_from_football_data(seen_ids, results):
         return
 
     for m in matches:
-        if len(results) >= 12:
+        if len(results) >= MAX_MATCHES:
             break
         code = (m.get("competition") or {}).get("code")
         if code not in FOOTBALL_DATA_COMPETITIONS:
@@ -166,7 +208,7 @@ def fetch_from_football_data(seen_ids, results):
 def fetch_from_thesportsdb(seen_ids, results):
     for day in [TODAY, TOMORROW]:
         for league_id, league_name in THESPORTSDB_LEAGUES.items():
-            if len(results) >= 12:
+            if len(results) >= MAX_MATCHES:
                 return
             url = f"https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d={day}&l={league_id}"
             try:
@@ -176,7 +218,7 @@ def fetch_from_thesportsdb(seen_ids, results):
                 events = []
 
             for ev in events:
-                if len(results) >= 12:
+                if len(results) >= MAX_MATCHES:
                     return
                 eid = f"tsdb_{ev.get('idEvent')}"
                 if eid in seen_ids:
@@ -200,7 +242,7 @@ def fetch_from_thesportsdb(seen_ids, results):
                 )
 
     for league_id, league_name in THESPORTSDB_LEAGUES.items():
-        if len(results) >= 12:
+        if len(results) >= MAX_MATCHES:
             return
         url = f"https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id={league_id}"
         try:
@@ -209,8 +251,8 @@ def fetch_from_thesportsdb(seen_ids, results):
         except Exception:
             events = []
 
-        for ev in events[:2]:
-            if len(results) >= 12:
+        for ev in events[:3]:
+            if len(results) >= MAX_MATCHES:
                 return
             eid = f"tsdb_{ev.get('idEvent')}"
             if eid in seen_ids:
@@ -242,7 +284,7 @@ def fetch_from_openligadb(seen_ids, results):
         return
 
     for m in matches:
-        if len(results) >= 12:
+        if len(results) >= MAX_MATCHES:
             break
         dt_str = m.get("matchDateTime") or ""
         date_part = dt_str[:10]
