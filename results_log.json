@@ -1,0 +1,222 @@
+[
+  {
+    "id": "fd_560697",
+    "date": "2026-12-20",
+    "league": "الدوري الإنجليزي",
+    "match": "Sunderland AFC vs Crystal Palace FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 79.2,
+    "fair_odd": 1.26,
+    "min_value_odd": 1.34
+  },
+  {
+    "id": "fd_564795",
+    "date": "2026-12-20",
+    "league": "الدوري الإسباني",
+    "match": "Rayo Vallecano de Madrid vs Málaga CF",
+    "status": "STRONG_PICK",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 78.8,
+    "fair_odd": 1.27,
+    "min_value_odd": 1.35
+  },
+  {
+    "id": "fd_558483",
+    "date": "2026-12-20",
+    "league": "الدوري الإيطالي",
+    "match": "Atalanta BC vs SSC Napoli",
+    "status": "STRONG_PICK",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 77.3,
+    "fair_odd": 1.29,
+    "min_value_odd": 1.37
+  },
+  {
+    "id": "oldb_83279",
+    "date": "2026-12-20",
+    "league": "الدوري الألماني",
+    "match": "1. FC Union Berlin vs TSG Hoffenheim",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 76.7,
+    "fair_odd": 1.3,
+    "min_value_odd": 1.38
+  },
+  {
+    "id": "fd_560693",
+    "date": "2026-12-20",
+    "league": "الدوري الإنجليزي",
+    "match": "Brighton & Hove Albion FC vs Ipswich Town FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 76.3,
+    "fair_odd": 1.31,
+    "min_value_odd": 1.39
+  },
+  {
+    "id": "fd_560694",
+    "date": "2026-12-20",
+    "league": "الدوري الإنجليزي",
+    "match": "Nottingham Forest FC vs Everton FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 73.1,
+    "fair_odd": 1.37,
+    "min_value_odd": 1.45
+  },
+  {
+    "id": "fd_564796",
+    "date": "2026-12-20",
+    "league": "الدوري الإسباني",
+    "match": "RC Deportivo La Coruña vs Real Madrid CF",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 71.2,
+    "fair_odd": 1.4,
+    "min_value_odd": 1.48
+  },
+  {
+    "id": "fd_565900",
+    "date": "2026-12-20",
+    "league": "الدوري الألماني",
+    "match": "1. FC Union Berlin vs TSG 1899 Hoffenheim",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 71.0,
+    "fair_odd": 1.41,
+    "min_value_odd": 1.49
+  },
+  {
+    "id": "fd_558484",
+    "date": "2026-12-20",
+    "league": "الدوري الإيطالي",
+    "match": "ACF Fiorentina vs Bologna FC 1909",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 70.6,
+    "fair_odd": 1.42,
+    "min_value_odd": 1.51
+  },
+  {
+    "id": "fd_558485",
+    "date": "2026-12-20",
+    "league": "الدوري الإيطالي",
+    "match": "Genoa CFC vs Udinese Calcio",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 82.9,
+    "fair_odd": 1.21,
+    "min_value_odd": 1.28
+  },
+  {
+    "id": "fd_558487",
+    "date": "2026-12-20",
+    "league": "الدوري الإيطالي",
+    "match": "Torino FC vs Cagliari Calcio",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 82.6,
+    "fair_odd": 1.21,
+    "min_value_odd": 1.28
+  },
+  {
+    "id": "fd_560699",
+    "date": "2026-12-20",
+    "league": "الدوري الإنجليزي",
+    "match": "Arsenal FC vs Manchester United FC",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 82.2,
+    "fair_odd": 1.22,
+    "min_value_odd": 1.29
+  },
+  {
+    "id": "oldb_83280",
+    "date": "2026-12-20",
+    "league": "الدوري الألماني",
+    "match": "FC Schalke 04 vs Borussia Mönchengladbach",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 76.5,
+    "fair_odd": 1.31,
+    "min_value_odd": 1.39
+  },
+  {
+    "id": "fd_558488",
+    "date": "2026-12-20",
+    "league": "الدوري الإيطالي",
+    "match": "Venezia FC vs AC Monza",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 75.2,
+    "fair_odd": 1.33,
+    "min_value_odd": 1.41
+  },
+  {
+    "id": "fd_565897",
+    "date": "2026-12-20",
+    "league": "الدوري الألماني",
+    "match": "SC Freiburg vs VfB Stuttgart",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 75.0,
+    "fair_odd": 1.33,
+    "min_value_odd": 1.41
+  },
+  {
+    "id": "fd_564794",
+    "date": "2026-12-20",
+    "league": "الدوري الإسباني",
+    "match": "RC Celta de Vigo vs Club Atlético de Madrid",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 74.8,
+    "fair_odd": 1.34,
+    "min_value_odd": 1.42
+  },
+  {
+    "id": "fd_564790",
+    "date": "2026-12-20",
+    "league": "الدوري الإسباني",
+    "match": "Deportivo Alavés vs Elche CF",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 74.1,
+    "fair_odd": 1.35,
+    "min_value_odd": 1.43
+  },
+  {
+    "id": "oldb_83276",
+    "date": "2026-12-20",
+    "league": "الدوري الألماني",
+    "match": "SC Freiburg vs VfB Stuttgart",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 69.5,
+    "fair_odd": 1.44,
+    "min_value_odd": 1.53
+  },
+  {
+    "id": "fd_564789",
+    "date": "2026-12-20",
+    "league": "الدوري الإسباني",
+    "match": "Getafe CF vs Levante UD",
+    "status": "WATCH",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 68.1,
+    "fair_odd": 1.47,
+    "min_value_odd": 1.56
+  },
+  {
+    "id": "fd_565893",
+    "date": "2026-12-20",
+    "league": "الدوري الألماني",
+    "match": "FC Schalke 04 vs Borussia Mönchengladbach",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 67.1,
+    "fair_odd": 1.49,
+    "min_value_odd": 1.58
+  }
+]
