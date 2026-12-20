@@ -66,6 +66,16 @@ def estimate_lambdas(match_id, league_name):
     return l_home, l_away
 
 
+def evaluate_signal(best_prob, l_home, l_away):
+    """تصنيف صارم: STRONG_PICK / WATCH / SKIP"""
+    xg_gap = abs(l_home - l_away)
+    if best_prob >= 0.68 and xg_gap >= 0.40:
+        return "STRONG_PICK", "ثقة عالية مع فارق فني واضح"
+    if best_prob >= 0.58:
+        return "WATCH", "مباراة للمتابعة قبل التشكيل الرسمي"
+    return "SKIP", "تباين عالٍ — يفضّل التخطي"
+
+
 def calculate_markets(l_home, l_away, home, away):
     p_h = p_d = p_a = o15 = o25 = o35 = btts = 0.0
     scores = []
@@ -109,11 +119,16 @@ def calculate_markets(l_home, l_away, home, away):
 
     markets.sort(key=lambda x: x["prob"], reverse=True)
 
+    # تنويع الاختيار الأول لتفادي التكرار الدائم لـ 1.5+
     best = markets[0]
     if best["name"] == "أكثر من 1.5 هدف" and len(markets) > 1:
         runner_up = markets[1]
         if (best["prob"] - runner_up["prob"]) < 0.12:
             best = runner_up
+
+    status, status_reason = evaluate_signal(best["prob"], l_home, l_away)
+    fair_odd = round(1.0 / max(best["prob"], 0.01), 2)
+    min_value_odd = round(fair_odd * 1.06, 2)  # أقل أود مقبول بـ Value 6%
 
     est_shots_home = round(l_home * 7.8, 1)
     est_shots_away = round(l_away * 6.9, 1)
@@ -128,12 +143,19 @@ def calculate_markets(l_home, l_away, home, away):
     }
 
     return {
+        "status": status,
+        "status_reason": status_reason,
         "best_pick": best["name"],
         "confidence": round(best["prob"] * 100, 1),
-        "fair_odd": round(1.0 / max(best["prob"], 0.01), 2),
+        "fair_odd": fair_odd,
+        "min_value_odd": min_value_odd,
         "top_score": scores[0]["score"],
         "all_markets": [
-            {"name": m["name"], "prob": round(m["prob"] * 100, 1)}
+            {
+                "name": m["name"],
+                "prob": round(m["prob"] * 100, 1),
+                "fair_odd": round(1.0 / max(m["prob"], 0.01), 2),
+            }
             for m in markets
         ],
         "player_props_estimate": player_props_estimate,
@@ -312,6 +334,38 @@ def fetch_from_openligadb(seen_ids, results):
         )
 
 
+def update_results_log(matches):
+    log_file = "results_log.json"
+    history = []
+    try:
+        with open(log_file, "r", encoding="utf-8") as f:
+            history = json.load(f)
+    except Exception:
+        history = []
+
+    seen = {item.get("id") for item in history if isinstance(item, dict)}
+    for m in matches:
+        if m.get("id") in seen:
+            continue
+        history.append({
+            "id": m.get("id"),
+            "date": m.get("date"),
+            "league": m.get("league"),
+            "match": f"{m.get('home')} vs {m.get('away')}",
+            "status": m.get("status"),
+            "best_pick": m.get("best_pick"),
+            "confidence": m.get("confidence"),
+            "fair_odd": m.get("fair_odd"),
+            "min_value_odd": m.get("min_value_odd"),
+        })
+        seen.add(m.get("id"))
+
+    # الاحتفاظ بآخر 300 سجل لتفادي تضخم الملف
+    history = history[-300:]
+    with open(log_file, "w", encoding="utf-8") as out:
+        json.dump(history, out, ensure_ascii=False, indent=2)
+
+
 def main():
     results = []
     seen_ids = set()
@@ -331,17 +385,32 @@ def main():
         pass
 
     if results:
-        final_matches = results
-        final_date = results[0].get("date") or TODAY
+        final_matches = sorted(
+            results,
+            key=lambda x: (
+                {"STRONG_PICK": 0, "WATCH": 1, "SKIP": 2}.get(x.get("status"), 3),
+                -(x.get("confidence") or 0),
+            ),
+        )
+        final_date = final_matches[0].get("date") or TODAY
+        update_results_log(final_matches)
         status_msg = f"تم حفظ data.json ({len(final_matches)} مباراة)"
     else:
         final_matches = existing_matches
         final_date = existing_date
-        status_msg = "لا توجد مباريات جديدة من المصادر؛ تم تحديث updated_at فقط"
+        status_msg = "لا توجد مباريات جديدة؛ تم تحديث updated_at فقط"
+
+    summary = {
+        "total": len(final_matches),
+        "strong_picks": sum(1 for m in final_matches if m.get("status") == "STRONG_PICK"),
+        "watch": sum(1 for m in final_matches if m.get("status") == "WATCH"),
+        "skip": sum(1 for m in final_matches if m.get("status") == "SKIP"),
+    }
 
     output = {
         "updated_at": NOW.strftime("%Y-%m-%d %H:%M:%S"),
         "date": final_date,
+        "summary": summary,
         "matches": final_matches,
     }
 
