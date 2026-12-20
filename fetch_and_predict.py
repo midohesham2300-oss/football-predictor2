@@ -1,54 +1,25 @@
-import os
 import json
 import math
 import urllib.request
-import urllib.error
 from datetime import datetime, timezone, timedelta
 
-# 1. مفتاح API-Football من GitHub Secrets أو قيمة افتراضية
-API_KEY = os.environ.get("API_FOOTBALL_KEY", "PUT_YOUR_API_KEY_HERE").strip()
-API_HOST = os.environ.get("API_FOOTBALL_HOST", "v3.football.api-sports.io").strip()
-
-# توقيت القاهرة (UTC+2)
 CAIRO_TZ = timezone(timedelta(hours=2))
 TODAY = datetime.now(CAIRO_TZ).strftime("%Y-%m-%d")
 
-# الدوريات والبطولات ذات الأولوية (المفتاح = رقم البطولة في API-Football)
-PRIORITY_LEAGUES = {
-    39: "الدوري الإنجليزي",
-    140: "الدوري الإسباني",
-    135: "الدوري الإيطالي",
-    78: "الدوري الألماني",
-    61: "الدوري الفرنسي",
-    2: "دوري أبطال أوروبا",
-    3: "الدوري الأوروبي",
-    233: "الدوري المصري",
-    307: "دوري روشن السعودي",
-    203: "الدوري التركي",
+FREE_LEAGUES = {
+    "4328": "الدوري الإنجليزي",
+    "4335": "الدوري الإسباني",
+    "4332": "الدوري الإيطالي",
+    "4331": "الدوري الألماني",
+    "4334": "الدوري الفرنسي",
+    "4480": "دوري أبطال أوروبا",
 }
 
 
-def api_get(endpoint):
-    url = f"https://{API_HOST}{endpoint}"
-    headers = {"Accept": "application/json"}
-
-    if "rapidapi.com" in API_HOST:
-        headers["x-rapidapi-key"] = API_KEY
-        headers["x-rapidapi-host"] = API_HOST
-    else:
-        headers["x-apisports-key"] = API_KEY
-
-    req = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=15) as res:
-            return json.loads(res.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        body = ""
-        try:
-            body = e.read().decode("utf-8", errors="ignore")
-        except Exception:
-            pass
-        raise RuntimeError(f"HTTP {e.code} ({e.reason}) from {url}: {body[:300]}") from e
+def fetch_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=15) as res:
+        return json.loads(res.read().decode("utf-8"))
 
 
 def poisson(k, lam):
@@ -112,69 +83,55 @@ def calculate_markets(l_home, l_away):
 
 
 def main():
-    if not API_KEY or API_KEY == "PUT_YOUR_API_KEY_HERE":
-        print("تنبيه: لم يتم وضع مفتاح API_FOOTBALL_KEY.")
-        return
-
-    print(f"جاري سحب مباريات يوم {TODAY}...")
-    fixtures_data = api_get(f"/fixtures?date={TODAY}")
-
-    errors = fixtures_data.get("errors")
-    if errors:
-        raise RuntimeError(f"API errors: {errors}")
-
-    fixtures = fixtures_data.get("response", [])
-    priority_fixtures = [
-        f for f in fixtures
-        if f.get("league", {}).get("id") in PRIORITY_LEAGUES
-    ][:12]
-
     results = []
 
-    for f in priority_fixtures:
-        fixture_info = f.get("fixture", {})
-        league_info = f.get("league", {})
-        teams_info = f.get("teams", {})
-
-        fid = fixture_info.get("id")
-        date_str = fixture_info.get("date", "")
-        match_time = date_str[11:16] if len(date_str) >= 16 else ""
-        league_id = league_info.get("id")
-        league_name = PRIORITY_LEAGUES.get(league_id, league_info.get("name", ""))
-
-        home_team = teams_info.get("home", {}).get("name", "")
-        away_team = teams_info.get("away", {}).get("name", "")
-        home_logo = teams_info.get("home", {}).get("logo", "")
-        away_logo = teams_info.get("away", {}).get("logo", "")
-
-        h_for, h_ag, a_for, a_ag = 1.5, 1.1, 1.2, 1.3
+    for league_id, league_name in FREE_LEAGUES.items():
+        url = f"https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d={TODAY}&l={league_id}"
         try:
-            pred = api_get(f"/predictions?fixture={fid}").get("response", [])
-            if pred:
-                comp = pred[0].get("teams", {})
-                h_for = float(comp.get("home", {}).get("league", {}).get("goals", {}).get("for", {}).get("average", {}).get("total") or h_for)
-                h_ag = float(comp.get("home", {}).get("league", {}).get("goals", {}).get("against", {}).get("average", {}).get("total") or h_ag)
-                a_for = float(comp.get("away", {}).get("league", {}).get("goals", {}).get("for", {}).get("average", {}).get("total") or a_for)
-                a_ag = float(comp.get("away", {}).get("league", {}).get("goals", {}).get("against", {}).get("average", {}).get("total") or a_ag)
+            data = fetch_json(url)
+            events = data.get("events") or []
+        except Exception:
+            events = []
+
+        for ev in events:
+            if len(results) >= 12:
+                break
+            home = ev.get("strHomeTeam") or ""
+            away = ev.get("strAwayTeam") or ""
+            if not home or not away:
+                continue
+
+            raw_time = ev.get("strTime") or ""
+            match_time = raw_time[:5]
+
+            l_home, l_away = 1.55, 1.20
+            calc = calculate_markets(l_home, l_away)
+
+            results.append({
+                "id": ev.get("idEvent"),
+                "time": match_time,
+                "league": league_name,
+                "home": home,
+                "away": away,
+                "home_logo": ev.get("strHomeTeamBadge") or "",
+                "away_logo": ev.get("strAwayTeamBadge") or "",
+                "xg_home": l_home,
+                "xg_away": l_away,
+                **calc,
+            })
+
+        if len(results) >= 12:
+            break
+
+    if not results:
+        try:
+            with open("data.json", "r", encoding="utf-8") as f:
+                existing = json.load(f)
+            if existing.get("matches"):
+                print("لا توجد مباريات جديدة اليوم؛ تم الإبقاء على data.json الحالي.")
+                return
         except Exception:
             pass
-
-        l_home = max(0.2, ((h_for + a_ag) / 2.0) * 1.05)
-        l_away = max(0.2, ((a_for + h_ag) / 2.0) * 0.95)
-
-        calc = calculate_markets(l_home, l_away)
-        results.append({
-            "id": fid,
-            "time": match_time,
-            "league": league_name,
-            "home": home_team,
-            "away": away_team,
-            "home_logo": home_logo,
-            "away_logo": away_logo,
-            "xg_home": round(l_home, 2),
-            "xg_away": round(l_away, 2),
-            **calc,
-        })
 
     output = {
         "updated_at": datetime.now(CAIRO_TZ).strftime("%Y-%m-%d %H:%M:%S"),
