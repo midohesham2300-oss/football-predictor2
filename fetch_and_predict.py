@@ -4,6 +4,7 @@ import io
 import json
 import math
 import os
+import re
 import urllib.request
 import numpy as np
 import pandas as pd
@@ -13,10 +14,9 @@ CAIRO_TZ = timezone(timedelta(hours=2))
 NOW = datetime.now(CAIRO_TZ)
 TODAY = NOW.strftime("%Y-%m-%d")
 TOMORROW = (NOW + timedelta(days=1)).strftime("%Y-%m-%d")
-CUP_WINDOW_DAYS = [(NOW + timedelta(days=d)).strftime("%Y-%m-%d") for d in range(0, 6)]
+CUP_WINDOW_DAYS = [(NOW + timedelta(days=d)).strftime("%Y-%m-%d") for d in range(0, 7)]
 
 MAX_MATCHES = 80
-PER_COMP_FD_LIMIT = 4
 
 CSV_LEAGUES = {
     "الإنجليزي": "E0",
@@ -65,6 +65,13 @@ FOOTBALL_DATA_COMPETITIONS = {
     "BL1": "الدوري الألماني",
     "FL1": "الدوري الفرنسي",
 }
+
+
+def norm_team(name):
+    s = re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).strip()
+    for token in ("fc", "cf", "afc", "sc", "ac", "as", "calcio", "united", "city"):
+        s = re.sub(rf"\b{token}\b", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def fetch_json(url, headers=None):
@@ -229,18 +236,84 @@ def calculate_markets(l_home, l_away, home, away, csv_stats=None):
     }
 
 
-def build_match(
-    match_id,
-    date_str,
-    time_str,
-    league_name,
-    home,
-    away,
-    home_logo="",
-    away_logo="",
-    lambdas=None,
-    csv_stats=None,
-):
+def load_csv_ratings():
+    frames = []
+    for lname, code in CSV_LEAGUES.items():
+        for s in CSV_SEASONS:
+            try:
+                raw = fetch_csv_text(CSV_URL.format(s=s, c=code))
+                df = pd.read_csv(io.StringIO(raw))
+                df["League"] = lname
+                frames.append(df)
+            except Exception:
+                continue
+    if not frames:
+        return {}
+    d = pd.concat(frames, ignore_index=True)
+    d["Date"] = pd.to_datetime(d["Date"], dayfirst=True, errors="coerce")
+    d = d.dropna(subset=["Date", "HomeTeam", "AwayTeam"])
+    played = d[d["FTHG"].notna()].copy()
+    if played.empty:
+        return {}
+
+    played["H_norm"] = played["HomeTeam"].astype(str).map(norm_team)
+    played["A_norm"] = played["AwayTeam"].astype(str).map(norm_team)
+
+    def build_stat(hc, ac):
+        out = {}
+        if hc not in played.columns or ac not in played.columns:
+            return out
+        g = played.dropna(subset=[hc, ac])
+        if g.empty:
+            return out
+        ha, aa = float(g[hc].mean()), float(g[ac].mean())
+        avg = (ha + aa) / 2.0
+        if not avg or np.isnan(avg):
+            return out
+        att, dfn = {}, {}
+        teams = set(g["H_norm"]) | set(g["A_norm"])
+        for t in teams:
+            h = g[g["H_norm"] == t]
+            a = g[g["A_norm"] == t]
+            n = len(h) + len(a)
+            if n == 0:
+                continue
+            att[t] = (float(h[hc].sum()) + float(a[ac].sum())) / n / avg
+            dfn[t] = (float(h[ac].sum()) + float(a[hc].sum())) / n / avg
+        return {"h": ha, "a": aa, "avg": avg, "att": att, "def": dfn}
+
+    return {
+        "goals": build_stat("FTHG", "FTAG"),
+        "corners": build_stat("HC", "AC"),
+        "shots": build_stat("HS", "AS"),
+        "sot": build_stat("HST", "AST"),
+    }
+
+
+def lookup_csv_stats(ratings, home, away):
+    if not ratings:
+        return None, None
+    hn, an = norm_team(home), norm_team(away)
+
+    def pair(key):
+        r = ratings.get(key)
+        if not r or hn not in r["att"] or an not in r["att"]:
+            return None, None
+        return r["att"][hn] * r["def"][an] * r["h"], r["att"][an] * r["def"][hn] * r["a"]
+
+    lh, la = pair("goals")
+    ch, ca = pair("corners")
+    sh, sa = pair("shots")
+    th, ta = pair("sot")
+
+    lambdas = (round(float(lh), 2), round(float(la), 2)) if (lh is not None and la is not None) else None
+    corners = (ch + ca) if (ch is not None and ca is not None) else None
+    stats = {"corners": corners, "ch": ch, "ca": ca, "sh": sh, "sa": sa, "th": th, "ta": ta}
+    return lambdas, stats
+
+
+def build_match(match_id, date_str, time_str, league_name, home, away, home_logo="", away_logo="", ratings=None):
+    lambdas, csv_stats = lookup_csv_stats(ratings, home, away)
     if lambdas is not None:
         l_home, l_away = lambdas
     else:
@@ -261,129 +334,7 @@ def build_match(
     }
 
 
-def load_csv_history():
-    frames = []
-    for lname, code in CSV_LEAGUES.items():
-        for s in CSV_SEASONS:
-            try:
-                raw = fetch_csv_text(CSV_URL.format(s=s, c=code))
-                df = pd.read_csv(io.StringIO(raw))
-                df["League"] = lname
-                frames.append(df)
-            except Exception:
-                continue
-    if not frames:
-        return pd.DataFrame()
-    d = pd.concat(frames, ignore_index=True)
-    d["Date"] = pd.to_datetime(d["Date"], dayfirst=True, errors="coerce")
-    d = d.dropna(subset=["Date", "HomeTeam", "AwayTeam"])
-    return d
-
-
-def goal_ratings(played):
-    out = {}
-    for lg, g in played.groupby("League"):
-        ha, aa = g["FTHG"].mean(), g["FTAG"].mean()
-        avg = (ha + aa) / 2
-        if not avg or np.isnan(avg):
-            continue
-        att, dfn = {}, {}
-        for t in set(g["HomeTeam"]) | set(g["AwayTeam"]):
-            h = g[g["HomeTeam"] == t]
-            a = g[g["AwayTeam"] == t]
-            n = len(h) + len(a)
-            if n == 0:
-                continue
-            att[t] = (h["FTHG"].sum() + a["FTAG"].sum()) / n / avg
-            dfn[t] = (h["FTAG"].sum() + a["FTHG"].sum()) / n / avg
-        out[lg] = {"h": ha, "a": aa, "avg": avg, "att": att, "def": dfn}
-    return out
-
-
-def stat_ratings(played, hc, ac):
-    out = {}
-    for lg, g in played.groupby("League"):
-        if hc not in g.columns or ac not in g.columns:
-            continue
-        g = g.dropna(subset=[hc, ac])
-        if g.empty:
-            continue
-        ha, aa = g[hc].mean(), g[ac].mean()
-        avg = (ha + aa) / 2
-        if not avg or np.isnan(avg):
-            continue
-        att, dfn = {}, {}
-        for t in set(g["HomeTeam"]) | set(g["AwayTeam"]):
-            h = g[g["HomeTeam"] == t]
-            a = g[g["AwayTeam"] == t]
-            n = len(h) + len(a)
-            if n == 0:
-                continue
-            att[t] = (h[hc].sum() + a[ac].sum()) / n / avg
-            dfn[t] = (h[ac].sum() + a[hc].sum()) / n / avg
-        out[lg] = {"h": ha, "a": aa, "avg": avg, "att": att, "def": dfn}
-    return out
-
-
-def exp_pair(R, lg, H, A):
-    if lg not in R:
-        return None, None
-    r = R[lg]
-    if H not in r["att"] or A not in r["att"] or H not in r["def"] or A not in r["def"]:
-        return None, None
-    return r["att"][H] * r["def"][A] * r["h"], r["att"][A] * r["def"][H] * r["a"]
-
-
-def fetch_from_csv(seen_ids, results):
-    before = len(results)
-    d = load_csv_history()
-    if d.empty:
-        return 0
-    played = d[d["FTHG"].notna()]
-    today = pd.Timestamp(NOW.date())
-    fixtures = d[d["FTHG"].isna()]
-    fixtures = fixtures[
-        (fixtures["Date"] >= today) & (fixtures["Date"] <= today + pd.Timedelta(days=7))
-    ]
-    G = goal_ratings(played)
-    C = stat_ratings(played, "HC", "AC")
-    S = stat_ratings(played, "HS", "AS")
-    T = stat_ratings(played, "HST", "AST")
-
-    for _, m in fixtures.iterrows():
-        if len(results) >= MAX_MATCHES:
-            break
-        lg, H, A = m["League"], str(m["HomeTeam"]), str(m["AwayTeam"])
-        lh, la = exp_pair(G, lg, H, A)
-        if lh is None or la is None:
-            continue
-        date_str = m["Date"].strftime("%Y-%m-%d")
-        mid = f"csv_{lg}_{date_str}_{H}_{A}"
-        if mid in seen_ids:
-            continue
-
-        ch, ca = exp_pair(C, lg, H, A)
-        sh, sa = exp_pair(S, lg, H, A)
-        th, ta = exp_pair(T, lg, H, A)
-        corners = (ch + ca) if ch is not None and ca is not None else None
-
-        seen_ids.add(mid)
-        results.append(
-            build_match(
-                match_id=mid,
-                date_str=date_str,
-                time_str="",
-                league_name=f"الدوري {lg}",
-                home=H,
-                away=A,
-                lambdas=(round(float(lh), 2), round(float(la), 2)),
-                csv_stats={"corners": corners, "ch": ch, "ca": ca, "sh": sh, "sa": sa, "th": th, "ta": ta},
-            )
-        )
-    return len(results) - before
-
-
-def fetch_from_football_data(seen_ids, results):
+def fetch_from_football_data(seen_keys, results, ratings):
     api_key = os.environ.get("FOOTBALL_DATA_KEY", "").strip()
     if not api_key:
         return 0
@@ -395,41 +346,39 @@ def fetch_from_football_data(seen_ids, results):
     except Exception:
         return 0
 
-    comp_counts = {}
     for m in matches:
         if len(results) >= MAX_MATCHES:
             break
         code = (m.get("competition") or {}).get("code")
         if code not in FOOTBALL_DATA_COMPETITIONS:
             continue
-        comp_counts[code] = comp_counts.get(code, 0) + 1
-        if code not in ("CL", "EC", "WC") and comp_counts[code] > PER_COMP_FD_LIMIT:
-            continue
-        mid = f"fd_{m.get('id')}"
-        if mid in seen_ids:
-            continue
         home = (m.get("homeTeam") or {}).get("name") or ""
         away = (m.get("awayTeam") or {}).get("name") or ""
         if not home or not away:
             continue
         utc_date = m.get("utcDate") or ""
-        seen_ids.add(mid)
+        date_part = utc_date[:10] or TODAY
+        key = f"{date_part}_{norm_team(home)}_{norm_team(away)}"
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
         results.append(
             build_match(
-                match_id=mid,
-                date_str=utc_date[:10] or TODAY,
+                match_id=f"fd_{m.get('id')}",
+                date_str=date_part,
                 time_str=utc_date[11:16] if len(utc_date) >= 16 else "",
                 league_name=FOOTBALL_DATA_COMPETITIONS[code],
                 home=home,
                 away=away,
                 home_logo=(m.get("homeTeam") or {}).get("crest") or "",
                 away_logo=(m.get("awayTeam") or {}).get("crest") or "",
+                ratings=ratings,
             )
         )
     return len(results) - before
 
 
-def fetch_from_thesportsdb(seen_ids, results):
+def fetch_from_thesportsdb(seen_keys, results, ratings):
     before = len(results)
     for league_id, league_name in THESPORTSDB_LEAGUES.items():
         if len(results) >= MAX_MATCHES:
@@ -448,17 +397,17 @@ def fetch_from_thesportsdb(seen_ids, results):
             for ev in events:
                 if len(results) >= MAX_MATCHES:
                     break
-                eid = f"tsdb_{ev.get('idEvent')}"
-                if eid in seen_ids:
-                    continue
                 home = ev.get("strHomeTeam") or ""
                 away = ev.get("strAwayTeam") or ""
                 if not home or not away:
                     continue
-                seen_ids.add(eid)
+                key = f"{day}_{norm_team(home)}_{norm_team(away)}"
+                if key in seen_keys:
+                    continue
+                seen_keys.add(key)
                 results.append(
                     build_match(
-                        match_id=eid,
+                        match_id=f"tsdb_{ev.get('idEvent')}",
                         date_str=day,
                         time_str=ev.get("strTime") or "",
                         league_name=league_name,
@@ -466,6 +415,7 @@ def fetch_from_thesportsdb(seen_ids, results):
                         away=away,
                         home_logo=ev.get("strHomeTeamBadge") or "",
                         away_logo=ev.get("strAwayTeamBadge") or "",
+                        ratings=ratings,
                     )
                 )
 
@@ -478,33 +428,35 @@ def fetch_from_thesportsdb(seen_ids, results):
             events = data.get("events") or []
         except Exception:
             events = []
-        for ev in events[:5]:
+        for ev in events[:6]:
             if len(results) >= MAX_MATCHES:
                 break
-            eid = f"tsdb_{ev.get('idEvent')}"
-            if eid in seen_ids:
-                continue
             home = ev.get("strHomeTeam") or ""
             away = ev.get("strAwayTeam") or ""
             if not home or not away:
                 continue
-            seen_ids.add(eid)
+            day = ev.get("dateEvent") or TODAY
+            key = f"{day}_{norm_team(home)}_{norm_team(away)}"
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
             results.append(
                 build_match(
-                    match_id=eid,
-                    date_str=ev.get("dateEvent") or TODAY,
+                    match_id=f"tsdb_{ev.get('idEvent')}",
+                    date_str=day,
                     time_str=ev.get("strTime") or "",
                     league_name=league_name,
                     home=home,
                     away=away,
                     home_logo=ev.get("strHomeTeamBadge") or "",
                     away_logo=ev.get("strAwayTeamBadge") or "",
+                    ratings=ratings,
                 )
             )
     return len(results) - before
 
 
-def fetch_from_openligadb(seen_ids, results):
+def fetch_from_openligadb(seen_keys, results, ratings):
     before = len(results)
     url = "https://api.openligadb.de/getmatchdata/bl1"
     try:
@@ -518,17 +470,17 @@ def fetch_from_openligadb(seen_ids, results):
         date_part = dt_str[:10]
         if date_part not in (TODAY, TOMORROW):
             continue
-        mid = f"oldb_{m.get('matchID')}"
-        if mid in seen_ids:
-            continue
         home = (m.get("team1") or {}).get("teamName") or ""
         away = (m.get("team2") or {}).get("teamName") or ""
         if not home or not away:
             continue
-        seen_ids.add(mid)
+        key = f"{date_part}_{norm_team(home)}_{norm_team(away)}"
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
         results.append(
             build_match(
-                match_id=mid,
+                match_id=f"oldb_{m.get('matchID')}",
                 date_str=date_part,
                 time_str=dt_str[11:16] if len(dt_str) >= 16 else "",
                 league_name="الدوري الألماني",
@@ -536,6 +488,7 @@ def fetch_from_openligadb(seen_ids, results):
                 away=away,
                 home_logo=(m.get("team1") or {}).get("teamIconUrl") or "",
                 away_logo=(m.get("team2") or {}).get("teamIconUrl") or "",
+                ratings=ratings,
             )
         )
     return len(results) - before
@@ -574,12 +527,12 @@ def update_results_log(matches):
 
 def main():
     results = []
-    seen_ids = set()
+    seen_keys = set()
 
-    csv_count = fetch_from_csv(seen_ids, results)
-    fd_count = fetch_from_football_data(seen_ids, results)
-    tsdb_count = fetch_from_thesportsdb(seen_ids, results)
-    oldb_count = fetch_from_openligadb(seen_ids, results)
+    ratings = load_csv_ratings()
+    fd_count = fetch_from_football_data(seen_keys, results, ratings)
+    tsdb_count = fetch_from_thesportsdb(seen_keys, results, ratings)
+    oldb_count = fetch_from_openligadb(seen_keys, results, ratings)
 
     existing_matches = []
     existing_date = TODAY
@@ -603,7 +556,7 @@ def main():
         update_results_log(final_matches)
         status_msg = (
             f"تم حفظ data.json ({len(final_matches)}/{MAX_MATCHES}) | "
-            f"CSV={csv_count}, FD={fd_count}, TSDB={tsdb_count}, OLDB={oldb_count}"
+            f"FD={fd_count}, TSDB={tsdb_count}, OLDB={oldb_count}, CSV_RATINGS={bool(ratings)}"
         )
     else:
         final_matches = existing_matches[:MAX_MATCHES]
@@ -617,7 +570,7 @@ def main():
         "watch": sum(1 for m in final_matches if m.get("status") == "WATCH"),
         "skip": sum(1 for m in final_matches if m.get("status") == "SKIP"),
         "sources": {
-            "csv": csv_count,
+            "csv_ratings": bool(ratings),
             "football_data": fd_count,
             "thesportsdb": tsdb_count,
             "openligadb": oldb_count,
