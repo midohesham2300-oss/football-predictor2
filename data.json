@@ -1,22 +1,192 @@
 {
-  "updated_at": "2026-12-20 02:50:00",
+  "updated_at": "2026-12-20 03:16:35",
   "date": "2026-12-20",
   "matches": [
     {
-      "id": 1,
-      "time": "22:00",
-      "league": "الدوري الإنجليزي",
-      "home": "Arsenal",
-      "away": "Liverpool",
-      "home_logo": "",
-      "away_logo": "",
-      "xg_home": 1.6,
-      "xg_away": 1.4,
+      "id": "oldb_83276",
+      "date": "2026-12-20",
+      "time": "15:30",
+      "league": "الدوري الألماني",
+      "home": "SC Freiburg",
+      "away": "VfB Stuttgart",
+      "home_logo": "https://i.imgur.com/r3mvi0h.png",
+      "away_logo": "https://i.imgur.com/v0tkpNx.png",
+      "xg_home": 1.55,
+      "xg_away": 1.2,
       "best_pick": "أكثر من 1.5 هدف",
-      "confidence": 78.5,
-      "fair_odd": 1.27,
-      "top_score": "2-1",
-      "all_markets": []
+      "confidence": 75.9,
+      "fair_odd": 1.32,
+      "top_score": "1-1",
+      "all_markets": [
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 75.9
+        },
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 70.4
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 70.4
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 55.0
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 54.6
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 51.7
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 48.3
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 45.3
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 45.0
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 29.5
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 25.1
+        }
+      ]
+    },
+    {
+      "id": "oldb_83279",
+      "date": "2026-12-20",
+      "time": "17:30",
+      "league": "الدوري الألماني",
+      "home": "1. FC Union Berlin",
+      "away": "TSG Hoffenheim",
+      "home_logo": "https://assets.dfb.de/uploads/000/018/232/small_union-Berlin.jpg",
+      "away_logo": "https://i.imgur.com/gF0PfEl.png",
+      "xg_home": 1.55,
+      "xg_away": 1.2,
+      "best_pick": "أكثر من 1.5 هدف",
+      "confidence": 75.9,
+      "fair_odd": 1.32,
+      "top_score": "1-1",
+      "all_markets": [
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 75.9
+        },
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 70.4
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 70.4
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 55.0
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 54.6
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 51.7
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 48.3
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 45.3
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 45.0
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 29.5
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 25.1
+        }
+      ]
+    },
+    {
+      "id": "oldb_83280",
+      "date": "2026-12-20",
+      "time": "19:30",
+      "league": "الدوري الألماني",
+      "home": "FC Schalke 04",
+      "away": "Borussia Mönchengladbach",
+      "home_logo": "https://upload.wikimedia.org/wikipedia/commons/9/97/FC_Schalke_04_Logo.png",
+      "away_logo": "https://i.imgur.com/KSIk0Eu.png",
+      "xg_home": 1.55,
+      "xg_away": 1.2,
+      "best_pick": "أكثر من 1.5 هدف",
+      "confidence": 75.9,
+      "fair_odd": 1.32,
+      "top_score": "1-1",
+      "all_markets": [
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 75.9
+        },
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 70.4
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 70.4
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 55.0
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 54.6
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 51.7
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 48.3
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 45.3
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 45.0
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 29.5
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 25.1
+        }
+      ]
     }
   ]
 }
