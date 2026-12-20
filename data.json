@@ -1,14 +1,15 @@
 {
-  "updated_at": "2026-12-20 04:05:53",
+  "updated_at": "2026-12-20 04:28:29",
   "date": "2026-12-20",
   "summary": {
-    "total": 22,
+    "total": 18,
     "max_matches": 80,
-    "strong_picks": 10,
-    "watch": 12,
+    "strong_picks": 7,
+    "watch": 11,
     "skip": 0,
     "sources": {
-      "football_data": 19,
+      "csv": 0,
+      "football_data": 15,
       "thesportsdb": 0,
       "openligadb": 3
     }
@@ -89,6 +90,15 @@
           "fair_odd": 4.86
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Sunderland AFC": 5.9,
+          "Crystal Palace FC": 2.8
+        },
+        "total_estimate": 8.7,
+        "suggested_line": "الركنيات المتوقعة: 8.7 (أقل من 9.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -176,6 +186,15 @@
           "fair_odd": 3.94
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Rayo Vallecano de Madrid": 4.8,
+          "Málaga CF": 2.8
+        },
+        "total_estimate": 7.6,
+        "suggested_line": "الركنيات المتوقعة: 7.6 (أقل من 9.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -185,180 +204,6 @@
         "suggested_lines": [
           "تسديدات Rayo Vallecano de Madrid على المرمى: متوقع 3.8+",
           "تسديدات Málaga CF على المرمى: متوقع 2.3+"
-        ]
-      }
-    },
-    {
-      "id": "fd_558483",
-      "date": "2026-12-20",
-      "time": "19:45",
-      "league": "الدوري الإيطالي",
-      "home": "Atalanta BC",
-      "away": "SSC Napoli",
-      "home_logo": "https://crests.football-data.org/102.png",
-      "away_logo": "https://crests.football-data.org/113.png",
-      "xg_home": 1.46,
-      "xg_away": 0.97,
-      "status": "STRONG_PICK",
-      "status_reason": "ثقة عالية مع فارق فني واضح",
-      "best_pick": "أقل من 3.5 هدف",
-      "confidence": 77.3,
-      "fair_odd": 1.29,
-      "min_value_odd": 1.37,
-      "top_score": "1-0",
-      "all_markets": [
-        {
-          "name": "أقل من 3.5 هدف",
-          "prob": 77.3,
-          "fair_odd": 1.29
-        },
-        {
-          "name": "(1X) فرصة مزدوجة",
-          "prob": 74.8,
-          "fair_odd": 1.34
-        },
-        {
-          "name": "أكثر من 1.5 هدف",
-          "prob": 69.7,
-          "fair_odd": 1.43
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 56.3,
-          "fair_odd": 1.78
-        },
-        {
-          "name": "كلا الفريقين يسجل (لا)",
-          "prob": 52.4,
-          "fair_odd": 1.91
-        },
-        {
-          "name": "(X2) فرصة مزدوجة",
-          "prob": 51.5,
-          "fair_odd": 1.94
-        },
-        {
-          "name": "فوز الأرض (1)",
-          "prob": 48.4,
-          "fair_odd": 2.07
-        },
-        {
-          "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 47.6,
-          "fair_odd": 2.1
-        },
-        {
-          "name": "أكثر من 2.5 هدف",
-          "prob": 43.7,
-          "fair_odd": 2.29
-        },
-        {
-          "name": "تعادل (X)",
-          "prob": 26.4,
-          "fair_odd": 3.78
-        },
-        {
-          "name": "فوز الضيف (2)",
-          "prob": 25.1,
-          "fair_odd": 3.99
-        }
-      ],
-      "player_props_estimate": {
-        "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
-        "team_shots_estimate": {
-          "Atalanta BC": 11.4,
-          "SSC Napoli": 6.7
-        },
-        "suggested_lines": [
-          "تسديدات Atalanta BC على المرمى: متوقع 3.9+",
-          "تسديدات SSC Napoli على المرمى: متوقع 2.3+"
-        ]
-      }
-    },
-    {
-      "id": "fd_560701",
-      "date": "2026-12-21",
-      "time": "20:00",
-      "league": "الدوري الإنجليزي",
-      "home": "Chelsea FC",
-      "away": "Aston Villa FC",
-      "home_logo": "https://crests.football-data.org/61.png",
-      "away_logo": "https://crests.football-data.org/58.png",
-      "xg_home": 1.6,
-      "xg_away": 0.96,
-      "status": "STRONG_PICK",
-      "status_reason": "ثقة عالية مع فارق فني واضح",
-      "best_pick": "(1X) فرصة مزدوجة",
-      "confidence": 77.2,
-      "fair_odd": 1.3,
-      "min_value_odd": 1.38,
-      "top_score": "1-0",
-      "all_markets": [
-        {
-          "name": "(1X) فرصة مزدوجة",
-          "prob": 77.2,
-          "fair_odd": 1.3
-        },
-        {
-          "name": "أقل من 3.5 هدف",
-          "prob": 74.6,
-          "fair_odd": 1.34
-        },
-        {
-          "name": "أكثر من 1.5 هدف",
-          "prob": 72.3,
-          "fair_odd": 1.38
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 53.0,
-          "fair_odd": 1.89
-        },
-        {
-          "name": "فوز الأرض (1)",
-          "prob": 52.2,
-          "fair_odd": 1.92
-        },
-        {
-          "name": "كلا الفريقين يسجل (لا)",
-          "prob": 50.8,
-          "fair_odd": 1.97
-        },
-        {
-          "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 49.2,
-          "fair_odd": 2.03
-        },
-        {
-          "name": "(X2) فرصة مزدوجة",
-          "prob": 47.7,
-          "fair_odd": 2.1
-        },
-        {
-          "name": "أكثر من 2.5 هدف",
-          "prob": 47.0,
-          "fair_odd": 2.13
-        },
-        {
-          "name": "تعادل (X)",
-          "prob": 25.0,
-          "fair_odd": 4.0
-        },
-        {
-          "name": "فوز الضيف (2)",
-          "prob": 22.6,
-          "fair_odd": 4.42
-        }
-      ],
-      "player_props_estimate": {
-        "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
-        "team_shots_estimate": {
-          "Chelsea FC": 12.5,
-          "Aston Villa FC": 6.6
-        },
-        "suggested_lines": [
-          "تسديدات Chelsea FC على المرمى: متوقع 4.3+",
-          "تسديدات Aston Villa FC على المرمى: متوقع 2.3+"
         ]
       }
     },
@@ -437,6 +282,15 @@
           "fair_odd": 4.46
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "1. FC Union Berlin": 6.4,
+          "TSG Hoffenheim": 3.4
+        },
+        "total_estimate": 9.8,
+        "suggested_line": "الركنيات المتوقعة: 9.8 (أكثر من 8.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -524,6 +378,15 @@
           "fair_odd": 4.26
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Brighton & Hove Albion FC": 5.6,
+          "Ipswich Town FC": 3.1
+        },
+        "total_estimate": 8.7,
+        "suggested_line": "الركنيات المتوقعة: 8.7 (أقل من 9.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -611,6 +474,15 @@
           "fair_odd": 4.22
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Nottingham Forest FC": 5.9,
+          "Everton FC": 3.6
+        },
+        "total_estimate": 9.5,
+        "suggested_line": "الركنيات المتوقعة: 9.5 (أكثر من 8.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -620,93 +492,6 @@
         "suggested_lines": [
           "تسديدات Nottingham Forest FC على المرمى: متوقع 4.7+",
           "تسديدات Everton FC على المرمى: متوقع 2.9+"
-        ]
-      }
-    },
-    {
-      "id": "fd_564796",
-      "date": "2026-12-20",
-      "time": "20:00",
-      "league": "الدوري الإسباني",
-      "home": "RC Deportivo La Coruña",
-      "away": "Real Madrid CF",
-      "home_logo": "https://crests.football-data.org/560.png",
-      "away_logo": "https://crests.football-data.org/86.png",
-      "xg_home": 1.66,
-      "xg_away": 1.24,
-      "status": "STRONG_PICK",
-      "status_reason": "ثقة عالية مع فارق فني واضح",
-      "best_pick": "(1X) فرصة مزدوجة",
-      "confidence": 71.2,
-      "fair_odd": 1.4,
-      "min_value_odd": 1.48,
-      "top_score": "1-1",
-      "all_markets": [
-        {
-          "name": "أكثر من 1.5 هدف",
-          "prob": 78.3,
-          "fair_odd": 1.28
-        },
-        {
-          "name": "(1X) فرصة مزدوجة",
-          "prob": 71.2,
-          "fair_odd": 1.4
-        },
-        {
-          "name": "أقل من 3.5 هدف",
-          "prob": 67.2,
-          "fair_odd": 1.49
-        },
-        {
-          "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 57.4,
-          "fair_odd": 1.74
-        },
-        {
-          "name": "أكثر من 2.5 هدف",
-          "prob": 55.2,
-          "fair_odd": 1.81
-        },
-        {
-          "name": "(X2) فرصة مزدوجة",
-          "prob": 52.7,
-          "fair_odd": 1.9
-        },
-        {
-          "name": "فوز الأرض (1)",
-          "prob": 47.1,
-          "fair_odd": 2.12
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 44.8,
-          "fair_odd": 2.23
-        },
-        {
-          "name": "كلا الفريقين يسجل (لا)",
-          "prob": 42.6,
-          "fair_odd": 2.35
-        },
-        {
-          "name": "فوز الضيف (2)",
-          "prob": 28.6,
-          "fair_odd": 3.5
-        },
-        {
-          "name": "تعادل (X)",
-          "prob": 24.2,
-          "fair_odd": 4.14
-        }
-      ],
-      "player_props_estimate": {
-        "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
-        "team_shots_estimate": {
-          "RC Deportivo La Coruña": 12.9,
-          "Real Madrid CF": 8.6
-        },
-        "suggested_lines": [
-          "تسديدات RC Deportivo La Coruña على المرمى: متوقع 4.5+",
-          "تسديدات Real Madrid CF على المرمى: متوقع 3.0+"
         ]
       }
     },
@@ -785,6 +570,15 @@
           "fair_odd": 4.27
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "1. FC Union Berlin": 6.0,
+          "TSG 1899 Hoffenheim": 3.9
+        },
+        "total_estimate": 9.9,
+        "suggested_line": "الركنيات المتوقعة: 9.9 (أكثر من 8.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -872,6 +666,15 @@
           "fair_odd": 4.26
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "ACF Fiorentina": 5.9,
+          "Bologna FC 1909": 4.0
+        },
+        "total_estimate": 9.9,
+        "suggested_line": "الركنيات المتوقعة: 9.9 (أكثر من 8.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -959,6 +762,15 @@
           "fair_odd": 3.62
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Genoa CFC": 4.2,
+          "Udinese Calcio": 2.8
+        },
+        "total_estimate": 7.0,
+        "suggested_line": "الركنيات المتوقعة: 7.0 (أقل من 9.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -1046,6 +858,15 @@
           "fair_odd": 3.67
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Torino FC": 4.2,
+          "Cagliari Calcio": 2.8
+        },
+        "total_estimate": 7.0,
+        "suggested_line": "الركنيات المتوقعة: 7.0 (أقل من 9.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -1133,6 +954,15 @@
           "fair_odd": 3.72
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Arsenal FC": 4.3,
+          "Manchester United FC": 2.8
+        },
+        "total_estimate": 7.1,
+        "suggested_line": "الركنيات المتوقعة: 7.1 (أقل من 9.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -1220,6 +1050,15 @@
           "fair_odd": 3.74
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "FC Schalke 04": 4.8,
+          "Borussia Mönchengladbach": 3.2
+        },
+        "total_estimate": 8.0,
+        "suggested_line": "الركنيات المتوقعة: 8.0 (أقل من 9.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -1307,6 +1146,15 @@
           "fair_odd": 3.75
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Venezia FC": 4.6,
+          "AC Monza": 3.5
+        },
+        "total_estimate": 8.1,
+        "suggested_line": "الركنيات المتوقعة: 8.1 (أقل من 9.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -1316,93 +1164,6 @@
         "suggested_lines": [
           "تسديدات Venezia FC على المرمى: متوقع 3.6+",
           "تسديدات AC Monza على المرمى: متوقع 2.8+"
-        ]
-      }
-    },
-    {
-      "id": "fd_564788",
-      "date": "2026-12-21",
-      "time": "20:00",
-      "league": "الدوري الإسباني",
-      "home": "Athletic Club",
-      "away": "Real Betis Balompié",
-      "home_logo": "https://crests.football-data.org/77.png",
-      "away_logo": "https://crests.football-data.org/90.png",
-      "xg_home": 1.38,
-      "xg_away": 1.15,
-      "status": "WATCH",
-      "status_reason": "مباراة للمتابعة قبل التشكيل الرسمي",
-      "best_pick": "أقل من 3.5 هدف",
-      "confidence": 75.2,
-      "fair_odd": 1.33,
-      "min_value_odd": 1.41,
-      "top_score": "1-1",
-      "all_markets": [
-        {
-          "name": "أقل من 3.5 هدف",
-          "prob": 75.2,
-          "fair_odd": 1.33
-        },
-        {
-          "name": "أكثر من 1.5 هدف",
-          "prob": 71.8,
-          "fair_odd": 1.39
-        },
-        {
-          "name": "(1X) فرصة مزدوجة",
-          "prob": 68.7,
-          "fair_odd": 1.46
-        },
-        {
-          "name": "(X2) فرصة مزدوجة",
-          "prob": 57.8,
-          "fair_odd": 1.73
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 53.7,
-          "fair_odd": 1.86
-        },
-        {
-          "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 51.1,
-          "fair_odd": 1.96
-        },
-        {
-          "name": "كلا الفريقين يسجل (لا)",
-          "prob": 48.9,
-          "fair_odd": 2.04
-        },
-        {
-          "name": "أكثر من 2.5 هدف",
-          "prob": 46.3,
-          "fair_odd": 2.16
-        },
-        {
-          "name": "فوز الأرض (1)",
-          "prob": 42.1,
-          "fair_odd": 2.38
-        },
-        {
-          "name": "فوز الضيف (2)",
-          "prob": 31.2,
-          "fair_odd": 3.2
-        },
-        {
-          "name": "تعادل (X)",
-          "prob": 26.6,
-          "fair_odd": 3.76
-        }
-      ],
-      "player_props_estimate": {
-        "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
-        "team_shots_estimate": {
-          "Athletic Club": 10.8,
-          "Real Betis Balompié": 7.9
-        },
-        "suggested_lines": [
-          "تسديدات Athletic Club على المرمى: متوقع 3.7+",
-          "تسديدات Real Betis Balompié على المرمى: متوقع 2.8+"
         ]
       }
     },
@@ -1481,6 +1242,15 @@
           "fair_odd": 3.78
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "SC Freiburg": 4.8,
+          "VfB Stuttgart": 3.4
+        },
+        "total_estimate": 8.2,
+        "suggested_line": "الركنيات المتوقعة: 8.2 (أقل من 9.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -1568,6 +1338,15 @@
           "fair_odd": 3.76
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "RC Celta de Vigo": 4.6,
+          "Club Atlético de Madrid": 3.6
+        },
+        "total_estimate": 8.2,
+        "suggested_line": "الركنيات المتوقعة: 8.2 (أقل من 9.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -1655,6 +1434,15 @@
           "fair_odd": 3.84
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Deportivo Alavés": 5.0,
+          "Elche CF": 3.4
+        },
+        "total_estimate": 8.4,
+        "suggested_line": "الركنيات المتوقعة: 8.4 (أقل من 9.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -1742,6 +1530,15 @@
           "fair_odd": 3.95
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "SC Freiburg": 4.8,
+          "VfB Stuttgart": 4.2
+        },
+        "total_estimate": 9.0,
+        "suggested_line": "الركنيات المتوقعة: 9.0 (أكثر من 8.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -1829,6 +1626,15 @@
           "fair_odd": 4.13
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Getafe CF": 5.5,
+          "Levante UD": 4.0
+        },
+        "total_estimate": 9.5,
+        "suggested_line": "الركنيات المتوقعة: 9.5 (أكثر من 8.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
@@ -1916,6 +1722,15 @@
           "fair_odd": 4.04
         }
       ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "FC Schalke 04": 5.0,
+          "Borussia Mönchengladbach": 4.3
+        },
+        "total_estimate": 9.3,
+        "suggested_line": "الركنيات المتوقعة: 9.3 (أكثر من 8.5)"
+      },
       "player_props_estimate": {
         "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
         "team_shots_estimate": {
