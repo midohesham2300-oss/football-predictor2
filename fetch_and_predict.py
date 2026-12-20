@@ -9,8 +9,12 @@ CAIRO_TZ = timezone(timedelta(hours=2))
 NOW = datetime.now(CAIRO_TZ)
 TODAY = NOW.strftime("%Y-%m-%d")
 TOMORROW = (NOW + timedelta(days=1)).strftime("%Y-%m-%d")
+CUP_WINDOW_DAYS = [
+    (NOW + timedelta(days=d)).strftime("%Y-%m-%d")
+    for d in range(0, 5)
+]
 
-MAX_MATCHES = 40
+MAX_MATCHES = 80
 
 THESPORTSDB_LEAGUES = {
     "4328": "الدوري الإنجليزي",
@@ -26,6 +30,8 @@ THESPORTSDB_LEAGUES = {
     "4429": "كأس العالم",
     "4370": "تصفيات / مباريات المنتخبات",
 }
+
+CUP_OR_INT_KEYWORDS = ("أبطال", "الأوروبي", "المؤتمر", "أفريقيا", "الكونفدرالية", "العالم", "المنتخبات")
 
 FOOTBALL_DATA_COMPETITIONS = {
     "PL": "الدوري الإنجليزي",
@@ -67,7 +73,6 @@ def estimate_lambdas(match_id, league_name):
 
 
 def evaluate_signal(best_prob, l_home, l_away):
-    """تصنيف صارم: STRONG_PICK / WATCH / SKIP"""
     xg_gap = abs(l_home - l_away)
     if best_prob >= 0.68 and xg_gap >= 0.40:
         return "STRONG_PICK", "ثقة عالية مع فارق فني واضح"
@@ -119,7 +124,6 @@ def calculate_markets(l_home, l_away, home, away):
 
     markets.sort(key=lambda x: x["prob"], reverse=True)
 
-    # تنويع الاختيار الأول لتفادي التكرار الدائم لـ 1.5+
     best = markets[0]
     if best["name"] == "أكثر من 1.5 هدف" and len(markets) > 1:
         runner_up = markets[1]
@@ -128,7 +132,7 @@ def calculate_markets(l_home, l_away, home, away):
 
     status, status_reason = evaluate_signal(best["prob"], l_home, l_away)
     fair_odd = round(1.0 / max(best["prob"], 0.01), 2)
-    min_value_odd = round(fair_odd * 1.06, 2)  # أقل أود مقبول بـ Value 6%
+    min_value_odd = round(fair_odd * 1.06, 2)
 
     est_shots_home = round(l_home * 7.8, 1)
     est_shots_away = round(l_away * 6.9, 1)
@@ -183,14 +187,15 @@ def build_match(match_id, date_str, time_str, league_name, home, away, home_logo
 def fetch_from_football_data(seen_ids, results):
     api_key = os.environ.get("FOOTBALL_DATA_KEY", "").strip()
     if not api_key:
-        return
+        return 0
 
-    url = f"https://api.football-data.org/v4/matches?dateFrom={TODAY}&dateTo={TOMORROW}"
+    before = len(results)
+    url = f"https://api.football-data.org/v4/matches?dateFrom={TODAY}&dateTo={CUP_WINDOW_DAYS[-1]}"
     try:
         data = fetch_json(url, headers={"X-Auth-Token": api_key})
         matches = data.get("matches") or []
     except Exception:
-        return
+        return 0
 
     for m in matches:
         if len(results) >= MAX_MATCHES:
@@ -225,13 +230,20 @@ def fetch_from_football_data(seen_ids, results):
                 away_logo=(m.get("awayTeam") or {}).get("crest") or "",
             )
         )
+    return len(results) - before
 
 
 def fetch_from_thesportsdb(seen_ids, results):
-    for day in [TODAY, TOMORROW]:
-        for league_id, league_name in THESPORTSDB_LEAGUES.items():
+    before = len(results)
+    for league_id, league_name in THESPORTSDB_LEAGUES.items():
+        if len(results) >= MAX_MATCHES:
+            break
+        is_cup_or_int = any(k in league_name for k in CUP_OR_INT_KEYWORDS)
+        days_to_check = CUP_WINDOW_DAYS if is_cup_or_int else [TODAY, TOMORROW]
+
+        for day in days_to_check:
             if len(results) >= MAX_MATCHES:
-                return
+                break
             url = f"https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d={day}&l={league_id}"
             try:
                 data = fetch_json(url)
@@ -241,7 +253,7 @@ def fetch_from_thesportsdb(seen_ids, results):
 
             for ev in events:
                 if len(results) >= MAX_MATCHES:
-                    return
+                    break
                 eid = f"tsdb_{ev.get('idEvent')}"
                 if eid in seen_ids:
                     continue
@@ -265,7 +277,7 @@ def fetch_from_thesportsdb(seen_ids, results):
 
     for league_id, league_name in THESPORTSDB_LEAGUES.items():
         if len(results) >= MAX_MATCHES:
-            return
+            break
         url = f"https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id={league_id}"
         try:
             data = fetch_json(url)
@@ -273,9 +285,9 @@ def fetch_from_thesportsdb(seen_ids, results):
         except Exception:
             events = []
 
-        for ev in events[:3]:
+        for ev in events[:6]:
             if len(results) >= MAX_MATCHES:
-                return
+                break
             eid = f"tsdb_{ev.get('idEvent')}"
             if eid in seen_ids:
                 continue
@@ -296,14 +308,16 @@ def fetch_from_thesportsdb(seen_ids, results):
                     away_logo=ev.get("strAwayTeamBadge") or "",
                 )
             )
+    return len(results) - before
 
 
 def fetch_from_openligadb(seen_ids, results):
+    before = len(results)
     url = "https://api.openligadb.de/getmatchdata/bl1"
     try:
         matches = fetch_json(url)
     except Exception:
-        return
+        return 0
 
     for m in matches:
         if len(results) >= MAX_MATCHES:
@@ -332,6 +346,7 @@ def fetch_from_openligadb(seen_ids, results):
                 away_logo=(m.get("team2") or {}).get("teamIconUrl") or "",
             )
         )
+    return len(results) - before
 
 
 def update_results_log(matches):
@@ -360,7 +375,6 @@ def update_results_log(matches):
         })
         seen.add(m.get("id"))
 
-    # الاحتفاظ بآخر 300 سجل لتفادي تضخم الملف
     history = history[-300:]
     with open(log_file, "w", encoding="utf-8") as out:
         json.dump(history, out, ensure_ascii=False, indent=2)
@@ -370,9 +384,9 @@ def main():
     results = []
     seen_ids = set()
 
-    fetch_from_football_data(seen_ids, results)
-    fetch_from_thesportsdb(seen_ids, results)
-    fetch_from_openligadb(seen_ids, results)
+    fd_count = fetch_from_football_data(seen_ids, results)
+    tsdb_count = fetch_from_thesportsdb(seen_ids, results)
+    oldb_count = fetch_from_openligadb(seen_ids, results)
 
     existing_matches = []
     existing_date = TODAY
@@ -391,20 +405,25 @@ def main():
                 {"STRONG_PICK": 0, "WATCH": 1, "SKIP": 2}.get(x.get("status"), 3),
                 -(x.get("confidence") or 0),
             ),
-        )
+        )[:MAX_MATCHES]
         final_date = final_matches[0].get("date") or TODAY
         update_results_log(final_matches)
-        status_msg = f"تم حفظ data.json ({len(final_matches)} مباراة)"
+        status_msg = (
+            f"تم حفظ data.json ({len(final_matches)}/{MAX_MATCHES} مباراة) | "
+            f"FD={fd_count}, TSDB={tsdb_count}, OLDB={oldb_count}"
+        )
     else:
-        final_matches = existing_matches
+        final_matches = existing_matches[:MAX_MATCHES]
         final_date = existing_date
         status_msg = "لا توجد مباريات جديدة؛ تم تحديث updated_at فقط"
 
     summary = {
         "total": len(final_matches),
+        "max_matches": MAX_MATCHES,
         "strong_picks": sum(1 for m in final_matches if m.get("status") == "STRONG_PICK"),
         "watch": sum(1 for m in final_matches if m.get("status") == "WATCH"),
         "skip": sum(1 for m in final_matches if m.get("status") == "SKIP"),
+        "sources": {"football_data": fd_count, "thesportsdb": tsdb_count, "openligadb": oldb_count},
     }
 
     output = {
