@@ -1,16 +1,15 @@
 import json
 import math
+import os
 import urllib.request
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 
 CAIRO_TZ = timezone(timedelta(hours=2))
 NOW = datetime.now(CAIRO_TZ)
-DATES_TO_TRY = [
-    NOW.strftime("%Y-%m-%d"),
-    (NOW + timedelta(days=1)).strftime("%Y-%m-%d"),
-]
+TODAY = NOW.strftime("%Y-%m-%d")
+TOMORROW = (NOW + timedelta(days=1)).strftime("%Y-%m-%d")
 
-FREE_LEAGUES = {
+THESPORTSDB_LEAGUES = {
     "4328": "الدوري الإنجليزي",
     "4335": "الدوري الإسباني",
     "4332": "الدوري الإيطالي",
@@ -20,9 +19,21 @@ FREE_LEAGUES = {
     "4481": "الدوري الأوروبي",
 }
 
+FOOTBALL_DATA_COMPETITIONS = {
+    "PL": "الدوري الإنجليزي",
+    "PD": "الدوري الإسباني",
+    "SA": "الدوري الإيطالي",
+    "BL1": "الدوري الألماني",
+    "FL1": "الدوري الفرنسي",
+    "CL": "دوري أبطال أوروبا",
+}
 
-def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+
+def fetch_json(url, headers=None):
+    base_headers = {"User-Agent": "Mozilla/5.0"}
+    if headers:
+        base_headers.update(headers)
+    req = urllib.request.Request(url, headers=base_headers)
     with urllib.request.urlopen(req, timeout=15) as res:
         return json.loads(res.read().decode("utf-8"))
 
@@ -87,13 +98,76 @@ def calculate_markets(l_home, l_away):
     }
 
 
-def main():
-    results = []
-    seen_ids = set()
-    used_date = DATES_TO_TRY[0]
+def build_match(match_id, date_str, time_str, league_name, home, away, home_logo="", away_logo=""):
+    l_home, l_away = 1.55, 1.20
+    calc = calculate_markets(l_home, l_away)
+    return {
+        "id": match_id,
+        "date": date_str,
+        "time": (time_str or "")[:5],
+        "league": league_name,
+        "home": home,
+        "away": away,
+        "home_logo": home_logo or "",
+        "away_logo": away_logo or "",
+        "xg_home": l_home,
+        "xg_away": l_away,
+        **calc,
+    }
 
-    for day in DATES_TO_TRY:
-        for league_id, league_name in FREE_LEAGUES.items():
+
+def fetch_from_football_data(seen_ids, results):
+    api_key = os.environ.get("FOOTBALL_DATA_KEY", "").strip()
+    if not api_key:
+        return
+
+    url = f"https://api.football-data.org/v4/matches?dateFrom={TODAY}&dateTo={TOMORROW}"
+    try:
+        data = fetch_json(url, headers={"X-Auth-Token": api_key})
+        matches = data.get("matches") or []
+    except Exception:
+        return
+
+    for m in matches:
+        if len(results) >= 12:
+            break
+        code = (m.get("competition") or {}).get("code")
+        if code not in FOOTBALL_DATA_COMPETITIONS:
+            continue
+
+        mid = f"fd_{m.get('id')}"
+        if mid in seen_ids:
+            continue
+
+        home = (m.get("homeTeam") or {}).get("name") or ""
+        away = (m.get("awayTeam") or {}).get("name") or ""
+        if not home or not away:
+            continue
+
+        utc_date = m.get("utcDate") or ""
+        date_part = utc_date[:10] or TODAY
+        time_part = utc_date[11:16] if len(utc_date) >= 16 else ""
+
+        seen_ids.add(mid)
+        results.append(
+            build_match(
+                match_id=mid,
+                date_str=date_part,
+                time_str=time_part,
+                league_name=FOOTBALL_DATA_COMPETITIONS[code],
+                home=home,
+                away=away,
+                home_logo=(m.get("homeTeam") or {}).get("crest") or "",
+                away_logo=(m.get("awayTeam") or {}).get("crest") or "",
+            )
+        )
+
+
+def fetch_from_thesportsdb(seen_ids, results):
+    for day in [TODAY, TOMORROW]:
+        for league_id, league_name in THESPORTSDB_LEAGUES.items():
+            if len(results) >= 12:
+                return
             url = f"https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d={day}&l={league_id}"
             try:
                 data = fetch_json(url)
@@ -102,52 +176,9 @@ def main():
                 events = []
 
             for ev in events:
-                eid = ev.get("idEvent")
-                if eid in seen_ids:
-                    continue
-                home = ev.get("strHomeTeam") or ""
-                away = ev.get("strAwayTeam") or ""
-                if not home or not away:
-                    continue
-
-                seen_ids.add(eid)
-                raw_time = ev.get("strTime") or ""
-                match_time = raw_time[:5]
-                l_home, l_away = 1.55, 1.20
-                calc = calculate_markets(l_home, l_away)
-
-                results.append({
-                    "id": eid,
-                    "date": day,
-                    "time": match_time,
-                    "league": league_name,
-                    "home": home,
-                    "away": away,
-                    "home_logo": ev.get("strHomeTeamBadge") or "",
-                    "away_logo": ev.get("strAwayTeamBadge") or "",
-                    "xg_home": l_home,
-                    "xg_away": l_away,
-                    **calc,
-                })
                 if len(results) >= 12:
-                    break
-            if len(results) >= 12:
-                break
-        if results:
-            used_date = day
-            break
-
-    if not results:
-        for league_id, league_name in FREE_LEAGUES.items():
-            url = f"https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id={league_id}"
-            try:
-                data = fetch_json(url)
-                events = data.get("events") or []
-            except Exception:
-                events = []
-
-            for ev in events[:3]:
-                eid = ev.get("idEvent")
+                    return
+                eid = f"tsdb_{ev.get('idEvent')}"
                 if eid in seen_ids:
                     continue
                 home = ev.get("strHomeTeam") or ""
@@ -155,42 +186,127 @@ def main():
                 if not home or not away:
                     continue
                 seen_ids.add(eid)
-                ev_date = ev.get("dateEvent") or DATES_TO_TRY[0]
-                match_time = (ev.get("strTime") or "")[:5]
-                l_home, l_away = 1.55, 1.20
-                calc = calculate_markets(l_home, l_away)
-                results.append({
-                    "id": eid,
-                    "date": ev_date,
-                    "time": match_time,
-                    "league": league_name,
-                    "home": home,
-                    "away": away,
-                    "home_logo": ev.get("strHomeTeamBadge") or "",
-                    "away_logo": ev.get("strAwayTeamBadge") or "",
-                    "xg_home": l_home,
-                    "xg_away": l_away,
-                    **calc,
-                })
-                if len(results) >= 12:
-                    break
-            if len(results) >= 12:
-                break
+                results.append(
+                    build_match(
+                        match_id=eid,
+                        date_str=day,
+                        time_str=ev.get("strTime") or "",
+                        league_name=league_name,
+                        home=home,
+                        away=away,
+                        home_logo=ev.get("strHomeTeamBadge") or "",
+                        away_logo=ev.get("strAwayTeamBadge") or "",
+                    )
+                )
 
-    if not results:
-        print("لا توجد مباريات متاحة حالياً.")
+    for league_id, league_name in THESPORTSDB_LEAGUES.items():
+        if len(results) >= 12:
+            return
+        url = f"https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id={league_id}"
+        try:
+            data = fetch_json(url)
+            events = data.get("events") or []
+        except Exception:
+            events = []
+
+        for ev in events[:2]:
+            if len(results) >= 12:
+                return
+            eid = f"tsdb_{ev.get('idEvent')}"
+            if eid in seen_ids:
+                continue
+            home = ev.get("strHomeTeam") or ""
+            away = ev.get("strAwayTeam") or ""
+            if not home or not away:
+                continue
+            seen_ids.add(eid)
+            results.append(
+                build_match(
+                    match_id=eid,
+                    date_str=ev.get("dateEvent") or TODAY,
+                    time_str=ev.get("strTime") or "",
+                    league_name=league_name,
+                    home=home,
+                    away=away,
+                    home_logo=ev.get("strHomeTeamBadge") or "",
+                    away_logo=ev.get("strAwayTeamBadge") or "",
+                )
+            )
+
+
+def fetch_from_openligadb(seen_ids, results):
+    url = "https://api.openligadb.de/getmatchdata/bl1"
+    try:
+        matches = fetch_json(url)
+    except Exception:
         return
+
+    for m in matches:
+        if len(results) >= 12:
+            break
+        dt_str = m.get("matchDateTime") or ""
+        date_part = dt_str[:10]
+        if date_part not in (TODAY, TOMORROW):
+            continue
+        mid = f"oldb_{m.get('matchID')}"
+        if mid in seen_ids:
+            continue
+        home = (m.get("team1") or {}).get("teamName") or ""
+        away = (m.get("team2") or {}).get("teamName") or ""
+        if not home or not away:
+            continue
+        seen_ids.add(mid)
+        results.append(
+            build_match(
+                match_id=mid,
+                date_str=date_part,
+                time_str=dt_str[11:16] if len(dt_str) >= 16 else "",
+                league_name="الدوري الألماني",
+                home=home,
+                away=away,
+                home_logo=(m.get("team1") or {}).get("teamIconUrl") or "",
+                away_logo=(m.get("team2") or {}).get("teamIconUrl") or "",
+            )
+        )
+
+
+def main():
+    results = []
+    seen_ids = set()
+
+    fetch_from_football_data(seen_ids, results)
+    fetch_from_thesportsdb(seen_ids, results)
+    fetch_from_openligadb(seen_ids, results)
+
+    existing_matches = []
+    existing_date = TODAY
+    try:
+        with open("data.json", "r", encoding="utf-8") as f:
+            existing = json.load(f)
+            existing_matches = existing.get("matches") or []
+            existing_date = existing.get("date") or TODAY
+    except Exception:
+        pass
+
+    if results:
+        final_matches = results
+        final_date = results[0].get("date") or TODAY
+        status_msg = f"تم حفظ data.json ({len(final_matches)} مباراة)"
+    else:
+        final_matches = existing_matches
+        final_date = existing_date
+        status_msg = "لا توجد مباريات جديدة من المصادر؛ تم تحديث updated_at فقط"
 
     output = {
         "updated_at": NOW.strftime("%Y-%m-%d %H:%M:%S"),
-        "date": used_date,
-        "matches": results,
+        "date": final_date,
+        "matches": final_matches,
     }
 
     with open("data.json", "w", encoding="utf-8") as out:
         json.dump(output, out, ensure_ascii=False, indent=2)
 
-    print(f"تم حفظ data.json ({len(results)} مباراة)")
+    print(status_msg)
 
 
 if __name__ == "__main__":
