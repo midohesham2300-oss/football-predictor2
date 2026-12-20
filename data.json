@@ -1,0 +1,22 @@
+{
+  "updated_at": "2026-12-20 02:50:00",
+  "date": "2026-12-20",
+  "matches": [
+    {
+      "id": 1,
+      "time": "22:00",
+      "league": "الدوري الإنجليزي",
+      "home": "Arsenal",
+      "away": "Liverpool",
+      "home_logo": "",
+      "away_logo": "",
+      "xg_home": 1.6,
+      "xg_away": 1.4,
+      "best_pick": "أكثر من 1.5 هدف",
+      "confidence": 78.5,
+      "fair_odd": 1.27,
+      "top_score": "2-1",
+      "all_markets": []
+    }
+  ]
+}
