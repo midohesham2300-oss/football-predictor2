@@ -317,5 +317,38 @@
     "confidence": 70.2,
     "fair_odd": 1.42,
     "min_value_odd": 1.51
+  },
+  {
+    "id": "fd_560704",
+    "date": "2026-12-27",
+    "league": "الدوري الإنجليزي",
+    "match": "Crystal Palace FC vs Arsenal FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(X2) فرصة مزدوجة",
+    "confidence": 83.9,
+    "fair_odd": 1.19,
+    "min_value_odd": 1.26
+  },
+  {
+    "id": "fd_560706",
+    "date": "2026-12-27",
+    "league": "الدوري الإنجليزي",
+    "match": "Coventry City FC vs Chelsea FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(X2) فرصة مزدوجة",
+    "confidence": 81.7,
+    "fair_odd": 1.22,
+    "min_value_odd": 1.29
+  },
+  {
+    "id": "fd_560703",
+    "date": "2026-12-27",
+    "league": "الدوري الإنجليزي",
+    "match": "Manchester United FC vs Nottingham Forest FC",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 76.9,
+    "fair_odd": 1.3,
+    "min_value_odd": 1.38
   }
 ]
