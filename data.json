@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-23 18:42:15",
+  "updated_at": "2026-12-24 06:45:49",
   "date": "2026-12-27",
   "summary": {
-    "total": 10,
+    "total": 13,
     "max_matches": 80,
-    "strong_picks": 5,
-    "watch": 5,
+    "strong_picks": 6,
+    "watch": 7,
     "skip": 0,
     "sources": {
       "csv_ratings": true,
-      "football_data": 10,
+      "football_data": 13,
       "thesportsdb": 0,
       "openligadb": 0
     }
@@ -113,6 +113,107 @@
         "suggested_lines": [
           "تسديدات Crystal Palace FC: 9.9 (على المرمى: 3.0)",
           "تسديدات Arsenal FC: 13.5 (على المرمى: 4.7)"
+        ]
+      }
+    },
+    {
+      "id": "fd_560716",
+      "date": "2026-12-29",
+      "time": "19:30",
+      "league": "الدوري الإنجليزي",
+      "home": "Hull City AFC",
+      "away": "Leeds United FC",
+      "home_logo": "https://crests.football-data.org/322.png",
+      "away_logo": "https://crests.football-data.org/341.png",
+      "xg_home": 1.34,
+      "xg_away": 0.85,
+      "status": "STRONG_PICK",
+      "status_reason": "ثقة عالية مع فارق فني واضح",
+      "best_pick": "أقل من 3.5 هدف",
+      "confidence": 82.2,
+      "fair_odd": 1.22,
+      "min_value_odd": 1.29,
+      "top_score": "1-0",
+      "all_markets": [
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 82.2,
+          "fair_odd": 1.22
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 76.2,
+          "fair_odd": 1.31
+        },
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 64.2,
+          "fair_odd": 1.56
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 62.6,
+          "fair_odd": 1.6
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 57.8,
+          "fair_odd": 1.73
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 51.8,
+          "fair_odd": 1.93
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 48.1,
+          "fair_odd": 2.08
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 42.2,
+          "fair_odd": 2.37
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 37.4,
+          "fair_odd": 2.67
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 28.1,
+          "fair_odd": 3.56
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 23.7,
+          "fair_odd": 4.21
+        }
+      ],
+      "corners_estimate": {
+        "note": "مبني على سجل تاريخي (football-data.co.uk)",
+        "team_corners": {
+          "Hull City AFC": 4.6,
+          "Leeds United FC": 5.3
+        },
+        "total_estimate": 9.9,
+        "over_9_5_prob": 52.9,
+        "suggested_line": "ركنيات: 9.9 (Over 9.5: 52.9%)"
+      },
+      "player_props_estimate": {
+        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
+        "team_shots_estimate": {
+          "Hull City AFC": 11.1,
+          "Leeds United FC": 14.6
+        },
+        "team_shots_on_target": {
+          "Hull City AFC": 3.9,
+          "Leeds United FC": 4.5
+        },
+        "suggested_lines": [
+          "تسديدات Hull City AFC: 11.1 (على المرمى: 3.9)",
+          "تسديدات Leeds United FC: 14.6 (على المرمى: 4.5)"
         ]
       }
     },
@@ -804,6 +905,102 @@
       }
     },
     {
+      "id": "fd_560720",
+      "date": "2026-12-29",
+      "time": "20:15",
+      "league": "الدوري الإنجليزي",
+      "home": "Everton FC",
+      "away": "Manchester City FC",
+      "home_logo": "https://crests.football-data.org/62.png",
+      "away_logo": "https://crests.football-data.org/65.png",
+      "xg_home": 1.34,
+      "xg_away": 1.27,
+      "status": "WATCH",
+      "status_reason": "مباراة للمتابعة قبل التشكيل الرسمي",
+      "best_pick": "أقل من 3.5 هدف",
+      "confidence": 73.5,
+      "fair_odd": 1.36,
+      "min_value_odd": 1.44,
+      "top_score": "1-1",
+      "all_markets": [
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 73.5,
+          "fair_odd": 1.36
+        },
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 73.4,
+          "fair_odd": 1.36
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 64.7,
+          "fair_odd": 1.54
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 61.5,
+          "fair_odd": 1.63
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 53.0,
+          "fair_odd": 1.89
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 51.7,
+          "fair_odd": 1.94
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 48.3,
+          "fair_odd": 2.07
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 47.0,
+          "fair_odd": 2.13
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 38.4,
+          "fair_odd": 2.6
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 35.2,
+          "fair_odd": 2.84
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 26.3,
+          "fair_odd": 3.8
+        }
+      ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Everton FC": 4.6,
+          "Manchester City FC": 3.8
+        },
+        "total_estimate": 8.4,
+        "suggested_line": "الركنيات المتوقعة: 8.4 (أقل من 9.5)"
+      },
+      "player_props_estimate": {
+        "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
+        "team_shots_estimate": {
+          "Everton FC": 10.5,
+          "Manchester City FC": 8.8
+        },
+        "suggested_lines": [
+          "تسديدات Everton FC على المرمى: متوقع 3.6+",
+          "تسديدات Manchester City FC على المرمى: متوقع 3.0+"
+        ]
+      }
+    },
+    {
       "id": "fd_560702",
       "date": "2026-12-26",
       "time": "12:30",
@@ -997,6 +1194,102 @@
         "suggested_lines": [
           "تسديدات Tottenham Hotspur FC على المرمى: متوقع 4.2+",
           "تسديدات AFC Bournemouth على المرمى: متوقع 2.9+"
+        ]
+      }
+    },
+    {
+      "id": "fd_560719",
+      "date": "2026-12-29",
+      "time": "19:30",
+      "league": "الدوري الإنجليزي",
+      "home": "Tottenham Hotspur FC",
+      "away": "Brighton & Hove Albion FC",
+      "home_logo": "https://crests.football-data.org/73.png",
+      "away_logo": "https://crests.football-data.org/397.png",
+      "xg_home": 1.57,
+      "xg_away": 1.34,
+      "status": "WATCH",
+      "status_reason": "مباراة للمتابعة قبل التشكيل الرسمي",
+      "best_pick": "(1X) فرصة مزدوجة",
+      "confidence": 67.3,
+      "fair_odd": 1.49,
+      "min_value_odd": 1.58,
+      "top_score": "1-1",
+      "all_markets": [
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 78.5,
+          "fair_odd": 1.27
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 67.3,
+          "fair_odd": 1.49
+        },
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 66.9,
+          "fair_odd": 1.49
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 58.3,
+          "fair_odd": 1.71
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 57.1,
+          "fair_odd": 1.75
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 55.5,
+          "fair_odd": 1.8
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 44.5,
+          "fair_odd": 2.25
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 42.7,
+          "fair_odd": 2.34
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 41.7,
+          "fair_odd": 2.4
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 32.6,
+          "fair_odd": 3.07
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 24.5,
+          "fair_odd": 4.07
+        }
+      ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Tottenham Hotspur FC": 5.3,
+          "Brighton & Hove Albion FC": 4.0
+        },
+        "total_estimate": 9.3,
+        "suggested_line": "الركنيات المتوقعة: 9.3 (أكثر من 8.5)"
+      },
+      "player_props_estimate": {
+        "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
+        "team_shots_estimate": {
+          "Tottenham Hotspur FC": 12.2,
+          "Brighton & Hove Albion FC": 9.2
+        },
+        "suggested_lines": [
+          "تسديدات Tottenham Hotspur FC على المرمى: متوقع 4.2+",
+          "تسديدات Brighton & Hove Albion FC على المرمى: متوقع 3.2+"
         ]
       }
     }

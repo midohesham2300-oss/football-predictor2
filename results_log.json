@@ -350,5 +350,38 @@
     "confidence": 76.9,
     "fair_odd": 1.3,
     "min_value_odd": 1.38
+  },
+  {
+    "id": "fd_560716",
+    "date": "2026-12-29",
+    "league": "الدوري الإنجليزي",
+    "match": "Hull City AFC vs Leeds United FC",
+    "status": "STRONG_PICK",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 82.2,
+    "fair_odd": 1.22,
+    "min_value_odd": 1.29
+  },
+  {
+    "id": "fd_560720",
+    "date": "2026-12-29",
+    "league": "الدوري الإنجليزي",
+    "match": "Everton FC vs Manchester City FC",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 73.5,
+    "fair_odd": 1.36,
+    "min_value_odd": 1.44
+  },
+  {
+    "id": "fd_560719",
+    "date": "2026-12-29",
+    "league": "الدوري الإنجليزي",
+    "match": "Tottenham Hotspur FC vs Brighton & Hove Albion FC",
+    "status": "WATCH",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 67.3,
+    "fair_odd": 1.49,
+    "min_value_odd": 1.58
   }
 ]
