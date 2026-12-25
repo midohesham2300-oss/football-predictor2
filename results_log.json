@@ -383,5 +383,82 @@
     "confidence": 67.3,
     "fair_odd": 1.49,
     "min_value_odd": 1.58
+  },
+  {
+    "id": "fd_560712",
+    "date": "2026-12-30",
+    "league": "الدوري الإنجليزي",
+    "match": "Fulham FC vs Arsenal FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(X2) فرصة مزدوجة",
+    "confidence": 81.7,
+    "fair_odd": 1.22,
+    "min_value_odd": 1.29
+  },
+  {
+    "id": "fd_560713",
+    "date": "2026-12-30",
+    "league": "الدوري الإنجليزي",
+    "match": "Coventry City FC vs Brentford FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(X2) فرصة مزدوجة",
+    "confidence": 81.0,
+    "fair_odd": 1.23,
+    "min_value_odd": 1.3
+  },
+  {
+    "id": "fd_560715",
+    "date": "2026-12-30",
+    "league": "الدوري الإنجليزي",
+    "match": "Newcastle United FC vs Nottingham Forest FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 78.4,
+    "fair_odd": 1.28,
+    "min_value_odd": 1.36
+  },
+  {
+    "id": "fd_560718",
+    "date": "2026-12-30",
+    "league": "الدوري الإنجليزي",
+    "match": "Ipswich Town FC vs Chelsea FC",
+    "status": "STRONG_PICK",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 76.7,
+    "fair_odd": 1.3,
+    "min_value_odd": 1.38
+  },
+  {
+    "id": "fd_560714",
+    "date": "2026-12-30",
+    "league": "الدوري الإنجليزي",
+    "match": "Aston Villa FC vs Liverpool FC",
+    "status": "WATCH",
+    "best_pick": "أكثر من 1.5 هدف",
+    "confidence": 80.6,
+    "fair_odd": 1.24,
+    "min_value_odd": 1.31
+  },
+  {
+    "id": "fd_560717",
+    "date": "2026-12-30",
+    "league": "الدوري الإنجليزي",
+    "match": "Manchester United FC vs Sunderland AFC",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 76.3,
+    "fair_odd": 1.31,
+    "min_value_odd": 1.39
+  },
+  {
+    "id": "fd_560721",
+    "date": "2026-12-30",
+    "league": "الدوري الإنجليزي",
+    "match": "Crystal Palace FC vs AFC Bournemouth",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 70.6,
+    "fair_odd": 1.42,
+    "min_value_odd": 1.51
   }
 ]
