@@ -460,5 +460,16 @@
     "confidence": 70.6,
     "fair_odd": 1.42,
     "min_value_odd": 1.51
+  },
+  {
+    "id": "fd_560724",
+    "date": "2027-01-01",
+    "league": "الدوري الإنجليزي",
+    "match": "Leeds United FC vs Everton FC",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 81.2,
+    "fair_odd": 1.23,
+    "min_value_odd": 1.3
   }
 ]
