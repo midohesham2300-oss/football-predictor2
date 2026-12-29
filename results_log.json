@@ -702,5 +702,181 @@
     "confidence": 67.6,
     "fair_odd": 1.48,
     "min_value_odd": 1.57
+  },
+  {
+    "id": "fd_564798",
+    "date": "2027-01-03",
+    "league": "الدوري الإسباني",
+    "match": "Real Madrid CF vs Getafe CF",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 90.8,
+    "fair_odd": 1.1,
+    "min_value_odd": 1.17
+  },
+  {
+    "id": "fd_559591",
+    "date": "2027-01-03",
+    "league": "الدوري الفرنسي",
+    "match": "Paris FC vs Le Havre AC",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 82.7,
+    "fair_odd": 1.21,
+    "min_value_odd": 1.28
+  },
+  {
+    "id": "fd_564806",
+    "date": "2027-01-03",
+    "league": "الدوري الإسباني",
+    "match": "Villarreal CF vs Sevilla FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 81.4,
+    "fair_odd": 1.23,
+    "min_value_odd": 1.3
+  },
+  {
+    "id": "fd_564801",
+    "date": "2027-01-03",
+    "league": "الدوري الإسباني",
+    "match": "Real Racing Club de Santander vs Athletic Club",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 79.1,
+    "fair_odd": 1.26,
+    "min_value_odd": 1.34
+  },
+  {
+    "id": "fd_559593",
+    "date": "2027-01-03",
+    "league": "الدوري الفرنسي",
+    "match": "Lille OSC vs RC Strasbourg Alsace",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 78.0,
+    "fair_odd": 1.28,
+    "min_value_odd": 1.36
+  },
+  {
+    "id": "fd_559586",
+    "date": "2027-01-03",
+    "league": "الدوري الفرنسي",
+    "match": "Le Mans FC vs Olympique Lyonnais",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 75.6,
+    "fair_odd": 1.32,
+    "min_value_odd": 1.4
+  },
+  {
+    "id": "fd_558477",
+    "date": "2027-01-03",
+    "league": "الدوري الإيطالي",
+    "match": "Bologna FC 1909 vs Juventus FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 73.3,
+    "fair_odd": 1.36,
+    "min_value_odd": 1.44
+  },
+  {
+    "id": "fd_564804",
+    "date": "2027-01-03",
+    "league": "الدوري الإسباني",
+    "match": "RC Celta de Vigo vs RC Deportivo La Coruña",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 72.8,
+    "fair_odd": 1.37,
+    "min_value_odd": 1.45
+  },
+  {
+    "id": "fd_558470",
+    "date": "2027-01-03",
+    "league": "الدوري الإيطالي",
+    "match": "Como 1907 vs US Lecce",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 79.4,
+    "fair_odd": 1.26,
+    "min_value_odd": 1.34
+  },
+  {
+    "id": "fd_558469",
+    "date": "2027-01-03",
+    "league": "الدوري الإيطالي",
+    "match": "Udinese Calcio vs Atalanta BC",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 76.5,
+    "fair_odd": 1.31,
+    "min_value_odd": 1.39
+  },
+  {
+    "id": "fd_558472",
+    "date": "2027-01-03",
+    "league": "الدوري الإيطالي",
+    "match": "Parma Calcio 1913 vs SSC Napoli",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 75.6,
+    "fair_odd": 1.32,
+    "min_value_odd": 1.4
+  },
+  {
+    "id": "fd_560731",
+    "date": "2027-01-03",
+    "league": "الدوري الإنجليزي",
+    "match": "Manchester City FC vs Tottenham Hotspur FC",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 74.8,
+    "fair_odd": 1.34,
+    "min_value_odd": 1.42
+  },
+  {
+    "id": "fd_558476",
+    "date": "2027-01-03",
+    "league": "الدوري الإيطالي",
+    "match": "FC Internazionale Milano vs US Sassuolo Calcio",
+    "status": "WATCH",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 70.5,
+    "fair_odd": 1.42,
+    "min_value_odd": 1.51
+  },
+  {
+    "id": "fd_560728",
+    "date": "2027-01-03",
+    "league": "الدوري الإنجليزي",
+    "match": "Chelsea FC vs Newcastle United FC",
+    "status": "WATCH",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 69.4,
+    "fair_odd": 1.44,
+    "min_value_odd": 1.53
+  },
+  {
+    "id": "fd_564802",
+    "date": "2027-01-03",
+    "league": "الدوري الإسباني",
+    "match": "Málaga CF vs Elche CF",
+    "status": "WATCH",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 68.3,
+    "fair_odd": 1.46,
+    "min_value_odd": 1.55
+  },
+  {
+    "id": "fd_559585",
+    "date": "2027-01-03",
+    "league": "الدوري الفرنسي",
+    "match": "Racing Club de Lens vs Paris Saint-Germain FC",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 68.2,
+    "fair_odd": 1.47,
+    "min_value_odd": 1.56
   }
 ]
