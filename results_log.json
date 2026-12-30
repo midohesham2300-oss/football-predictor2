@@ -878,5 +878,16 @@
     "confidence": 68.2,
     "fair_odd": 1.47,
     "min_value_odd": 1.56
+  },
+  {
+    "id": "fd_564803",
+    "date": "2027-01-04",
+    "league": "الدوري الإسباني",
+    "match": "Real Betis Balompié vs Deportivo Alavés",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 79.4,
+    "fair_odd": 1.26,
+    "min_value_odd": 1.34
   }
 ]
