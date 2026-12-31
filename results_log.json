@@ -889,5 +889,93 @@
     "confidence": 79.4,
     "fair_odd": 1.26,
     "min_value_odd": 1.34
+  },
+  {
+    "id": "fd_558462",
+    "date": "2027-01-05",
+    "league": "الدوري الإيطالي",
+    "match": "Venezia FC vs AS Roma",
+    "status": "STRONG_PICK",
+    "best_pick": "(X2) فرصة مزدوجة",
+    "confidence": 88.0,
+    "fair_odd": 1.14,
+    "min_value_odd": 1.21
+  },
+  {
+    "id": "fd_560732",
+    "date": "2027-01-05",
+    "league": "الدوري الإنجليزي",
+    "match": "Arsenal FC vs Brentford FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 83.6,
+    "fair_odd": 1.2,
+    "min_value_odd": 1.27
+  },
+  {
+    "id": "fd_560739",
+    "date": "2027-01-05",
+    "league": "الدوري الإنجليزي",
+    "match": "Sunderland AFC vs Liverpool FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(X2) فرصة مزدوجة",
+    "confidence": 76.8,
+    "fair_odd": 1.3,
+    "min_value_odd": 1.38
+  },
+  {
+    "id": "fd_558461",
+    "date": "2027-01-05",
+    "league": "الدوري الإيطالي",
+    "match": "Genoa CFC vs AC Monza",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 76.2,
+    "fair_odd": 1.31,
+    "min_value_odd": 1.39
+  },
+  {
+    "id": "fd_560735",
+    "date": "2027-01-05",
+    "league": "الدوري الإنجليزي",
+    "match": "Brighton & Hove Albion FC vs AFC Bournemouth",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 75.4,
+    "fair_odd": 1.33,
+    "min_value_odd": 1.41
+  },
+  {
+    "id": "fd_560738",
+    "date": "2027-01-05",
+    "league": "الدوري الإنجليزي",
+    "match": "Everton FC vs Aston Villa FC",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 76.5,
+    "fair_odd": 1.31,
+    "min_value_odd": 1.39
+  },
+  {
+    "id": "fd_560736",
+    "date": "2027-01-05",
+    "league": "الدوري الإنجليزي",
+    "match": "Nottingham Forest FC vs Hull City AFC",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 73.0,
+    "fair_odd": 1.37,
+    "min_value_odd": 1.45
+  },
+  {
+    "id": "fd_558464",
+    "date": "2027-01-05",
+    "league": "الدوري الإيطالي",
+    "match": "AC Milan vs ACF Fiorentina",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 71.1,
+    "fair_odd": 1.41,
+    "min_value_odd": 1.49
   }
 ]
