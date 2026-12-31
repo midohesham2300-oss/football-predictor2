@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-31 12:47:07",
+  "updated_at": "2026-12-31 18:43:05",
   "date": "2027-01-03",
   "summary": {
     "total": 47,
     "max_matches": 80,
-    "strong_picks": 23,
-    "watch": 24,
+    "strong_picks": 25,
+    "watch": 22,
     "skip": 0,
     "sources": {
       "csv_ratings": true,
@@ -107,11 +107,11 @@
           "Getafe CF": 8.1
         },
         "team_shots_on_target": {
-          "Real Madrid CF": 6.7,
+          "Real Madrid CF": 6.6,
           "Getafe CF": 2.1
         },
         "suggested_lines": [
-          "تسديدات Real Madrid CF: 16.5 (على المرمى: 6.7)",
+          "تسديدات Real Madrid CF: 16.5 (على المرمى: 6.6)",
           "تسديدات Getafe CF: 8.1 (على المرمى: 2.1)"
         ]
       }
@@ -125,95 +125,95 @@
       "away": "Coventry City FC",
       "home_logo": "https://crests.football-data.org/64.png",
       "away_logo": "https://crests.football-data.org/1076.png",
-      "xg_home": 3.14,
+      "xg_home": 3.26,
       "xg_away": 0.82,
       "status": "STRONG_PICK",
       "status_reason": "ثقة عالية مع فارق فني واضح",
       "best_pick": "(1X) فرصة مزدوجة",
-      "confidence": 89.5,
+      "confidence": 89.3,
       "fair_odd": 1.12,
       "min_value_odd": 1.19,
       "top_score": "3-0",
       "all_markets": [
         {
           "name": "(1X) فرصة مزدوجة",
-          "prob": 89.5,
+          "prob": 89.3,
           "fair_odd": 1.12
         },
         {
           "name": "أكثر من 1.5 هدف",
-          "prob": 86.4,
+          "prob": 86.6,
           "fair_odd": 1.16
         },
         {
           "name": "فوز الأرض (1)",
-          "prob": 78.4,
-          "fair_odd": 1.28
+          "prob": 79.0,
+          "fair_odd": 1.27
         },
         {
           "name": "أكثر من 2.5 هدف",
-          "prob": 71.5,
-          "fair_odd": 1.4
+          "prob": 72.5,
+          "fair_odd": 1.38
         },
         {
           "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 51.2,
-          "fair_odd": 1.95
+          "prob": 51.1,
+          "fair_odd": 1.96
         },
         {
           "name": "كلا الفريقين يسجل (لا)",
-          "prob": 48.8,
+          "prob": 48.9,
           "fair_odd": 2.05
         },
         {
           "name": "أقل من 3.5 هدف",
-          "prob": 48.2,
-          "fair_odd": 2.07
+          "prob": 46.6,
+          "fair_odd": 2.14
         },
         {
           "name": "أقل من 2.5 هدف",
-          "prob": 28.5,
-          "fair_odd": 3.51
+          "prob": 27.5,
+          "fair_odd": 3.64
         },
         {
           "name": "(X2) فرصة مزدوجة",
-          "prob": 17.5,
-          "fair_odd": 5.72
+          "prob": 16.2,
+          "fair_odd": 6.17
         },
         {
           "name": "تعادل (X)",
-          "prob": 11.0,
-          "fair_odd": 9.06
+          "prob": 10.3,
+          "fair_odd": 9.71
         },
         {
           "name": "فوز الضيف (2)",
-          "prob": 6.4,
-          "fair_odd": 15.53
+          "prob": 5.9,
+          "fair_odd": 16.93
         }
       ],
       "corners_estimate": {
         "note": "مبني على سجل تاريخي (football-data.co.uk)",
         "team_corners": {
-          "Liverpool FC": 8.0,
-          "Coventry City FC": 2.9
+          "Liverpool FC": 8.2,
+          "Coventry City FC": 2.8
         },
-        "total_estimate": 10.8,
-        "over_9_5_prob": 63.7,
-        "suggested_line": "ركنيات: 10.8 (Over 9.5: 63.7%)"
+        "total_estimate": 11.1,
+        "over_9_5_prob": 67.0,
+        "suggested_line": "ركنيات: 11.1 (Over 9.5: 67.0%)"
       },
       "player_props_estimate": {
         "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
         "team_shots_estimate": {
-          "Liverpool FC": 24.6,
-          "Coventry City FC": 9.1
+          "Liverpool FC": 24.7,
+          "Coventry City FC": 9.3
         },
         "team_shots_on_target": {
-          "Liverpool FC": 6.9,
-          "Coventry City FC": 3.0
+          "Liverpool FC": 7.2,
+          "Coventry City FC": 3.1
         },
         "suggested_lines": [
-          "تسديدات Liverpool FC: 24.6 (على المرمى: 6.9)",
-          "تسديدات Coventry City FC: 9.1 (على المرمى: 3.0)"
+          "تسديدات Liverpool FC: 24.7 (على المرمى: 7.2)",
+          "تسديدات Coventry City FC: 9.3 (على المرمى: 3.1)"
         ]
       }
     },
@@ -407,7 +407,7 @@
         "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
         "team_shots_estimate": {
           "AC Monza": 9.9,
-          "AC Milan": 14.0
+          "AC Milan": 14.1
         },
         "team_shots_on_target": {
           "AC Monza": 3.2,
@@ -415,108 +415,7 @@
         },
         "suggested_lines": [
           "تسديدات AC Monza: 9.9 (على المرمى: 3.2)",
-          "تسديدات AC Milan: 14.0 (على المرمى: 4.9)"
-        ]
-      }
-    },
-    {
-      "id": "fd_560732",
-      "date": "2027-01-05",
-      "time": "19:30",
-      "league": "الدوري الإنجليزي",
-      "home": "Arsenal FC",
-      "away": "Brentford FC",
-      "home_logo": "https://crests.football-data.org/57.png",
-      "away_logo": "https://crests.football-data.org/402.png",
-      "xg_home": 1.91,
-      "xg_away": 0.85,
-      "status": "STRONG_PICK",
-      "status_reason": "ثقة عالية مع فارق فني واضح",
-      "best_pick": "(1X) فرصة مزدوجة",
-      "confidence": 83.6,
-      "fair_odd": 1.2,
-      "min_value_odd": 1.27,
-      "top_score": "1-0",
-      "all_markets": [
-        {
-          "name": "(1X) فرصة مزدوجة",
-          "prob": 83.6,
-          "fair_odd": 1.2
-        },
-        {
-          "name": "أكثر من 1.5 هدف",
-          "prob": 75.8,
-          "fair_odd": 1.32
-        },
-        {
-          "name": "أقل من 3.5 هدف",
-          "prob": 70.4,
-          "fair_odd": 1.42
-        },
-        {
-          "name": "فوز الأرض (1)",
-          "prob": 61.9,
-          "fair_odd": 1.61
-        },
-        {
-          "name": "أكثر من 2.5 هدف",
-          "prob": 51.7,
-          "fair_odd": 1.93
-        },
-        {
-          "name": "كلا الفريقين يسجل (لا)",
-          "prob": 51.4,
-          "fair_odd": 1.94
-        },
-        {
-          "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 48.6,
-          "fair_odd": 2.06
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 48.3,
-          "fair_odd": 2.07
-        },
-        {
-          "name": "(X2) فرصة مزدوجة",
-          "prob": 37.7,
-          "fair_odd": 2.65
-        },
-        {
-          "name": "تعادل (X)",
-          "prob": 21.6,
-          "fair_odd": 4.63
-        },
-        {
-          "name": "فوز الضيف (2)",
-          "prob": 16.1,
-          "fair_odd": 6.22
-        }
-      ],
-      "corners_estimate": {
-        "note": "مبني على سجل تاريخي (football-data.co.uk)",
-        "team_corners": {
-          "Arsenal FC": 7.8,
-          "Brentford FC": 2.9
-        },
-        "total_estimate": 10.8,
-        "over_9_5_prob": 63.7,
-        "suggested_line": "ركنيات: 10.8 (Over 9.5: 63.7%)"
-      },
-      "player_props_estimate": {
-        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
-        "team_shots_estimate": {
-          "Arsenal FC": 18.8,
-          "Brentford FC": 7.7
-        },
-        "team_shots_on_target": {
-          "Arsenal FC": 6.1,
-          "Brentford FC": 2.5
-        },
-        "suggested_lines": [
-          "تسديدات Arsenal FC: 18.8 (على المرمى: 6.1)",
-          "تسديدات Brentford FC: 7.7 (على المرمى: 2.5)"
+          "تسديدات AC Milan: 14.1 (على المرمى: 4.9)"
         ]
       }
     },
@@ -529,70 +428,70 @@
       "away": "Venezia FC",
       "home_logo": "https://crests.football-data.org/586.png",
       "away_logo": "https://crests.football-data.org/454.png",
-      "xg_home": 1.38,
+      "xg_home": 1.37,
       "xg_away": 0.74,
       "status": "STRONG_PICK",
       "status_reason": "ثقة عالية مع فارق فني واضح",
       "best_pick": "أقل من 3.5 هدف",
-      "confidence": 83.5,
-      "fair_odd": 1.2,
-      "min_value_odd": 1.27,
+      "confidence": 83.7,
+      "fair_odd": 1.19,
+      "min_value_odd": 1.26,
       "top_score": "1-0",
       "all_markets": [
         {
           "name": "أقل من 3.5 هدف",
-          "prob": 83.5,
-          "fair_odd": 1.2
+          "prob": 83.7,
+          "fair_odd": 1.19
         },
         {
           "name": "(1X) فرصة مزدوجة",
-          "prob": 79.9,
+          "prob": 79.7,
           "fair_odd": 1.25
         },
         {
           "name": "أقل من 2.5 هدف",
-          "prob": 64.5,
-          "fair_odd": 1.55
+          "prob": 64.7,
+          "fair_odd": 1.54
         },
         {
           "name": "أكثر من 1.5 هدف",
-          "prob": 62.5,
-          "fair_odd": 1.6
+          "prob": 62.2,
+          "fair_odd": 1.61
         },
         {
           "name": "كلا الفريقين يسجل (لا)",
-          "prob": 60.9,
+          "prob": 61.0,
           "fair_odd": 1.64
         },
         {
           "name": "فوز الأرض (1)",
-          "prob": 52.1,
-          "fair_odd": 1.92
+          "prob": 51.8,
+          "fair_odd": 1.93
         },
         {
           "name": "(X2) فرصة مزدوجة",
-          "prob": 47.8,
-          "fair_odd": 2.09
+          "prob": 48.1,
+          "fair_odd": 2.08
         },
         {
           "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 39.1,
-          "fair_odd": 2.56
+          "prob": 39.0,
+          "fair_odd": 2.57
         },
         {
           "name": "أكثر من 2.5 هدف",
-          "prob": 35.5,
-          "fair_odd": 2.82
+          "prob": 35.3,
+          "fair_odd": 2.84
         },
         {
           "name": "تعادل (X)",
-          "prob": 27.8,
-          "fair_odd": 3.6
+          "prob": 27.9,
+          "fair_odd": 3.58
         },
         {
           "name": "فوز الضيف (2)",
-          "prob": 20.1,
-          "fair_odd": 4.98
+          "prob": 20.2,
+          "fair_odd": 4.95
         }
       ],
       "corners_estimate": {
@@ -618,6 +517,107 @@
         "suggested_lines": [
           "تسديدات Torino FC: 14.0 (على المرمى: 4.8)",
           "تسديدات Venezia FC: 11.3 (على المرمى: 3.4)"
+        ]
+      }
+    },
+    {
+      "id": "fd_560732",
+      "date": "2027-01-05",
+      "time": "19:30",
+      "league": "الدوري الإنجليزي",
+      "home": "Arsenal FC",
+      "away": "Brentford FC",
+      "home_logo": "https://crests.football-data.org/57.png",
+      "away_logo": "https://crests.football-data.org/402.png",
+      "xg_home": 1.9,
+      "xg_away": 0.86,
+      "status": "STRONG_PICK",
+      "status_reason": "ثقة عالية مع فارق فني واضح",
+      "best_pick": "(1X) فرصة مزدوجة",
+      "confidence": 83.2,
+      "fair_odd": 1.2,
+      "min_value_odd": 1.27,
+      "top_score": "1-0",
+      "all_markets": [
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 83.2,
+          "fair_odd": 1.2
+        },
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 75.9,
+          "fair_odd": 1.32
+        },
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 70.4,
+          "fair_odd": 1.42
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 61.5,
+          "fair_odd": 1.63
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 51.7,
+          "fair_odd": 1.93
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 51.1,
+          "fair_odd": 1.96
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 48.9,
+          "fair_odd": 2.05
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 48.3,
+          "fair_odd": 2.07
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 38.2,
+          "fair_odd": 2.62
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 21.7,
+          "fair_odd": 4.6
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 16.4,
+          "fair_odd": 6.09
+        }
+      ],
+      "corners_estimate": {
+        "note": "مبني على سجل تاريخي (football-data.co.uk)",
+        "team_corners": {
+          "Arsenal FC": 7.8,
+          "Brentford FC": 2.9
+        },
+        "total_estimate": 10.7,
+        "over_9_5_prob": 62.6,
+        "suggested_line": "ركنيات: 10.7 (Over 9.5: 62.6%)"
+      },
+      "player_props_estimate": {
+        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
+        "team_shots_estimate": {
+          "Arsenal FC": 18.8,
+          "Brentford FC": 7.8
+        },
+        "team_shots_on_target": {
+          "Arsenal FC": 6.1,
+          "Brentford FC": 2.5
+        },
+        "suggested_lines": [
+          "تسديدات Arsenal FC: 18.8 (على المرمى: 6.1)",
+          "تسديدات Brentford FC: 7.8 (على المرمى: 2.5)"
         ]
       }
     },
@@ -827,76 +827,76 @@
       "away": "Sevilla FC",
       "home_logo": "https://crests.football-data.org/94.png",
       "away_logo": "https://crests.football-data.org/559.png",
-      "xg_home": 2.13,
+      "xg_home": 2.12,
       "xg_away": 1.06,
       "status": "STRONG_PICK",
       "status_reason": "ثقة عالية مع فارق فني واضح",
       "best_pick": "(1X) فرصة مزدوجة",
-      "confidence": 81.4,
+      "confidence": 81.3,
       "fair_odd": 1.23,
       "min_value_odd": 1.3,
       "top_score": "2-1",
       "all_markets": [
         {
           "name": "أكثر من 1.5 هدف",
-          "prob": 82.1,
+          "prob": 82.0,
           "fair_odd": 1.22
         },
         {
           "name": "(1X) فرصة مزدوجة",
-          "prob": 81.4,
+          "prob": 81.3,
           "fair_odd": 1.23
         },
         {
-          "name": "فوز الأرض (1)",
-          "prob": 61.2,
+          "name": "أقل من 3.5 هدف",
+          "prob": 61.3,
           "fair_odd": 1.63
         },
         {
-          "name": "أكثر من 2.5 هدف",
-          "prob": 61.2,
+          "name": "فوز الأرض (1)",
+          "prob": 61.0,
           "fair_odd": 1.64
         },
         {
-          "name": "أقل من 3.5 هدف",
-          "prob": 61.1,
+          "name": "أكثر من 2.5 هدف",
+          "prob": 61.0,
           "fair_odd": 1.64
         },
         {
           "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 57.2,
+          "prob": 57.1,
           "fair_odd": 1.75
         },
         {
           "name": "كلا الفريقين يسجل (لا)",
-          "prob": 42.8,
+          "prob": 42.9,
           "fair_odd": 2.33
         },
         {
           "name": "أقل من 2.5 هدف",
-          "prob": 38.8,
-          "fair_odd": 2.57
+          "prob": 39.0,
+          "fair_odd": 2.56
         },
         {
           "name": "(X2) فرصة مزدوجة",
-          "prob": 38.1,
-          "fair_odd": 2.62
+          "prob": 38.3,
+          "fair_odd": 2.61
         },
         {
           "name": "تعادل (X)",
-          "prob": 20.2,
-          "fair_odd": 4.96
+          "prob": 20.3,
+          "fair_odd": 4.93
         },
         {
           "name": "فوز الضيف (2)",
-          "prob": 18.0,
-          "fair_odd": 5.57
+          "prob": 18.1,
+          "fair_odd": 5.53
         }
       ],
       "corners_estimate": {
         "note": "مبني على سجل تاريخي (football-data.co.uk)",
         "team_corners": {
-          "Villarreal CF": 4.8,
+          "Villarreal CF": 4.7,
           "Sevilla FC": 4.2
         },
         "total_estimate": 8.9,
@@ -916,6 +916,107 @@
         "suggested_lines": [
           "تسديدات Villarreal CF: 12.7 (على المرمى: 4.9)",
           "تسديدات Sevilla FC: 11.0 (على المرمى: 3.4)"
+        ]
+      }
+    },
+    {
+      "id": "fd_560724",
+      "date": "2027-01-01",
+      "time": "20:00",
+      "league": "الدوري الإنجليزي",
+      "home": "Leeds United FC",
+      "away": "Everton FC",
+      "home_logo": "https://crests.football-data.org/341.png",
+      "away_logo": "https://crests.football-data.org/62.png",
+      "xg_home": 1.33,
+      "xg_away": 0.92,
+      "status": "STRONG_PICK",
+      "status_reason": "ثقة عالية مع فارق فني واضح",
+      "best_pick": "أقل من 3.5 هدف",
+      "confidence": 81.0,
+      "fair_odd": 1.23,
+      "min_value_odd": 1.3,
+      "top_score": "1-0",
+      "all_markets": [
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 81.0,
+          "fair_odd": 1.23
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 74.1,
+          "fair_odd": 1.35
+        },
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 65.7,
+          "fair_odd": 1.52
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 61.0,
+          "fair_odd": 1.64
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 55.8,
+          "fair_odd": 1.79
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 53.8,
+          "fair_odd": 1.86
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 46.1,
+          "fair_odd": 2.17
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 44.2,
+          "fair_odd": 2.26
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 39.0,
+          "fair_odd": 2.56
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 28.0,
+          "fair_odd": 3.58
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 25.9,
+          "fair_odd": 3.87
+        }
+      ],
+      "corners_estimate": {
+        "note": "مبني على سجل تاريخي (football-data.co.uk)",
+        "team_corners": {
+          "Leeds United FC": 5.6,
+          "Everton FC": 3.9
+        },
+        "total_estimate": 9.5,
+        "over_9_5_prob": 47.8,
+        "suggested_line": "ركنيات: 9.5 (Over 9.5: 47.8%)"
+      },
+      "player_props_estimate": {
+        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
+        "team_shots_estimate": {
+          "Leeds United FC": 15.0,
+          "Everton FC": 9.9
+        },
+        "team_shots_on_target": {
+          "Leeds United FC": 4.4,
+          "Everton FC": 3.3
+        },
+        "suggested_lines": [
+          "تسديدات Leeds United FC: 15.0 (على المرمى: 4.4)",
+          "تسديدات Everton FC: 9.9 (على المرمى: 3.3)"
         ]
       }
     },
@@ -1024,14 +1125,14 @@
       "away": "Frosinone Calcio",
       "home_logo": "https://crests.football-data.org/100.png",
       "away_logo": "https://crests.football-data.org/470.png",
-      "xg_home": 2.63,
+      "xg_home": 2.62,
       "xg_away": 1.35,
       "status": "STRONG_PICK",
       "status_reason": "ثقة عالية مع فارق فني واضح",
       "best_pick": "(1X) فرصة مزدوجة",
       "confidence": 80.3,
-      "fair_odd": 1.24,
-      "min_value_odd": 1.31,
+      "fair_odd": 1.25,
+      "min_value_odd": 1.33,
       "top_score": "2-1",
       "all_markets": [
         {
@@ -1042,32 +1143,32 @@
         {
           "name": "(1X) فرصة مزدوجة",
           "prob": 80.3,
-          "fair_odd": 1.24
+          "fair_odd": 1.25
         },
         {
           "name": "أكثر من 2.5 هدف",
-          "prob": 74.0,
+          "prob": 73.9,
           "fair_odd": 1.35
         },
         {
           "name": "كلا الفريقين يسجل (نعم)",
           "prob": 67.3,
-          "fair_odd": 1.48
+          "fair_odd": 1.49
         },
         {
           "name": "فوز الأرض (1)",
-          "prob": 63.0,
+          "prob": 62.9,
           "fair_odd": 1.59
         },
         {
           "name": "أقل من 3.5 هدف",
-          "prob": 45.6,
+          "prob": 45.8,
           "fair_odd": 2.19
         },
         {
           "name": "(X2) فرصة مزدوجة",
-          "prob": 35.1,
-          "fair_odd": 2.85
+          "prob": 35.3,
+          "fair_odd": 2.83
         },
         {
           "name": "كلا الفريقين يسجل (لا)",
@@ -1076,18 +1177,18 @@
         },
         {
           "name": "أقل من 2.5 هدف",
-          "prob": 26.0,
-          "fair_odd": 3.85
+          "prob": 26.1,
+          "fair_odd": 3.83
         },
         {
           "name": "فوز الضيف (2)",
-          "prob": 17.8,
-          "fair_odd": 5.62
+          "prob": 17.9,
+          "fair_odd": 5.58
         },
         {
           "name": "تعادل (X)",
-          "prob": 17.3,
-          "fair_odd": 5.78
+          "prob": 17.4,
+          "fair_odd": 5.75
         }
       ],
       "corners_estimate": {
@@ -1309,6 +1410,107 @@
       }
     },
     {
+      "id": "fd_560723",
+      "date": "2027-01-02",
+      "time": "15:00",
+      "league": "الدوري الإنجليزي",
+      "home": "Brentford FC",
+      "away": "Crystal Palace FC",
+      "home_logo": "https://crests.football-data.org/402.png",
+      "away_logo": "https://crests.football-data.org/354.png",
+      "xg_home": 1.92,
+      "xg_away": 1.07,
+      "status": "STRONG_PICK",
+      "status_reason": "ثقة عالية مع فارق فني واضح",
+      "best_pick": "(1X) فرصة مزدوجة",
+      "confidence": 78.9,
+      "fair_odd": 1.27,
+      "min_value_odd": 1.35,
+      "top_score": "1-1",
+      "all_markets": [
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 79.6,
+          "fair_odd": 1.26
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 78.9,
+          "fair_odd": 1.27
+        },
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 65.3,
+          "fair_odd": 1.53
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 57.1,
+          "fair_odd": 1.75
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 56.8,
+          "fair_odd": 1.76
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 55.8,
+          "fair_odd": 1.79
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 44.2,
+          "fair_odd": 2.26
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 42.9,
+          "fair_odd": 2.33
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 42.8,
+          "fair_odd": 2.34
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 22.0,
+          "fair_odd": 4.54
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 20.8,
+          "fair_odd": 4.82
+        }
+      ],
+      "corners_estimate": {
+        "note": "مبني على سجل تاريخي (football-data.co.uk)",
+        "team_corners": {
+          "Brentford FC": 6.2,
+          "Crystal Palace FC": 4.4
+        },
+        "total_estimate": 10.5,
+        "over_9_5_prob": 60.3,
+        "suggested_line": "ركنيات: 10.5 (Over 9.5: 60.3%)"
+      },
+      "player_props_estimate": {
+        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
+        "team_shots_estimate": {
+          "Brentford FC": 13.5,
+          "Crystal Palace FC": 13.1
+        },
+        "team_shots_on_target": {
+          "Brentford FC": 4.9,
+          "Crystal Palace FC": 4.2
+        },
+        "suggested_lines": [
+          "تسديدات Brentford FC: 13.5 (على المرمى: 4.9)",
+          "تسديدات Crystal Palace FC: 13.1 (على المرمى: 4.2)"
+        ]
+      }
+    },
+    {
       "id": "fd_560725",
       "date": "2027-01-02",
       "time": "15:00",
@@ -1401,107 +1603,6 @@
         "suggested_lines": [
           "تسديدات Arsenal FC على المرمى: متوقع 4.6+",
           "تسديدات Ipswich Town FC على المرمى: متوقع 2.3+"
-        ]
-      }
-    },
-    {
-      "id": "fd_560723",
-      "date": "2027-01-02",
-      "time": "15:00",
-      "league": "الدوري الإنجليزي",
-      "home": "Brentford FC",
-      "away": "Crystal Palace FC",
-      "home_logo": "https://crests.football-data.org/402.png",
-      "away_logo": "https://crests.football-data.org/354.png",
-      "xg_home": 1.89,
-      "xg_away": 1.08,
-      "status": "STRONG_PICK",
-      "status_reason": "ثقة عالية مع فارق فني واضح",
-      "best_pick": "(1X) فرصة مزدوجة",
-      "confidence": 78.3,
-      "fair_odd": 1.28,
-      "min_value_odd": 1.36,
-      "top_score": "1-1",
-      "all_markets": [
-        {
-          "name": "أكثر من 1.5 هدف",
-          "prob": 79.3,
-          "fair_odd": 1.26
-        },
-        {
-          "name": "(1X) فرصة مزدوجة",
-          "prob": 78.3,
-          "fair_odd": 1.28
-        },
-        {
-          "name": "أقل من 3.5 هدف",
-          "prob": 65.7,
-          "fair_odd": 1.52
-        },
-        {
-          "name": "أكثر من 2.5 هدف",
-          "prob": 56.7,
-          "fair_odd": 1.76
-        },
-        {
-          "name": "فوز الأرض (1)",
-          "prob": 55.9,
-          "fair_odd": 1.79
-        },
-        {
-          "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 55.8,
-          "fair_odd": 1.79
-        },
-        {
-          "name": "كلا الفريقين يسجل (لا)",
-          "prob": 44.2,
-          "fair_odd": 2.26
-        },
-        {
-          "name": "(X2) فرصة مزدوجة",
-          "prob": 43.7,
-          "fair_odd": 2.29
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 43.3,
-          "fair_odd": 2.31
-        },
-        {
-          "name": "تعادل (X)",
-          "prob": 22.3,
-          "fair_odd": 4.48
-        },
-        {
-          "name": "فوز الضيف (2)",
-          "prob": 21.4,
-          "fair_odd": 4.68
-        }
-      ],
-      "corners_estimate": {
-        "note": "مبني على سجل تاريخي (football-data.co.uk)",
-        "team_corners": {
-          "Brentford FC": 6.1,
-          "Crystal Palace FC": 4.4
-        },
-        "total_estimate": 10.5,
-        "over_9_5_prob": 60.3,
-        "suggested_line": "ركنيات: 10.5 (Over 9.5: 60.3%)"
-      },
-      "player_props_estimate": {
-        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
-        "team_shots_estimate": {
-          "Brentford FC": 13.3,
-          "Crystal Palace FC": 13.1
-        },
-        "team_shots_on_target": {
-          "Brentford FC": 4.9,
-          "Crystal Palace FC": 4.2
-        },
-        "suggested_lines": [
-          "تسديدات Brentford FC: 13.3 (على المرمى: 4.9)",
-          "تسديدات Crystal Palace FC: 13.1 (على المرمى: 4.2)"
         ]
       }
     },
@@ -1610,77 +1711,77 @@
       "away": "Liverpool FC",
       "home_logo": "https://crests.football-data.org/71.png",
       "away_logo": "https://crests.football-data.org/64.png",
-      "xg_home": 0.97,
-      "xg_away": 1.59,
+      "xg_home": 0.96,
+      "xg_away": 1.64,
       "status": "STRONG_PICK",
       "status_reason": "ثقة عالية مع فارق فني واضح",
       "best_pick": "(X2) فرصة مزدوجة",
-      "confidence": 76.8,
-      "fair_odd": 1.3,
-      "min_value_odd": 1.38,
+      "confidence": 77.8,
+      "fair_odd": 1.29,
+      "min_value_odd": 1.37,
       "top_score": "0-1",
       "all_markets": [
         {
           "name": "(X2) فرصة مزدوجة",
-          "prob": 76.8,
-          "fair_odd": 1.3
+          "prob": 77.8,
+          "fair_odd": 1.29
         },
         {
           "name": "أقل من 3.5 هدف",
-          "prob": 74.6,
-          "fair_odd": 1.34
+          "prob": 73.8,
+          "fair_odd": 1.36
         },
         {
           "name": "أكثر من 1.5 هدف",
-          "prob": 72.3,
-          "fair_odd": 1.38
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 53.0,
-          "fair_odd": 1.89
+          "prob": 73.1,
+          "fair_odd": 1.37
         },
         {
           "name": "فوز الضيف (2)",
-          "prob": 51.7,
-          "fair_odd": 1.93
+          "prob": 53.2,
+          "fair_odd": 1.88
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 52.0,
+          "fair_odd": 1.92
         },
         {
           "name": "كلا الفريقين يسجل (لا)",
-          "prob": 50.7,
-          "fair_odd": 1.97
+          "prob": 50.4,
+          "fair_odd": 1.99
         },
         {
           "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 49.3,
-          "fair_odd": 2.03
-        },
-        {
-          "name": "(1X) فرصة مزدوجة",
-          "prob": 48.2,
-          "fair_odd": 2.08
+          "prob": 49.6,
+          "fair_odd": 2.01
         },
         {
           "name": "أكثر من 2.5 هدف",
-          "prob": 47.0,
-          "fair_odd": 2.13
+          "prob": 48.0,
+          "fair_odd": 2.08
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 46.7,
+          "fair_odd": 2.14
         },
         {
           "name": "تعادل (X)",
-          "prob": 25.1,
-          "fair_odd": 3.98
+          "prob": 24.6,
+          "fair_odd": 4.06
         },
         {
           "name": "فوز الأرض (1)",
-          "prob": 23.0,
-          "fair_odd": 4.34
+          "prob": 22.1,
+          "fair_odd": 4.53
         }
       ],
       "corners_estimate": {
         "note": "مبني على سجل تاريخي (football-data.co.uk)",
         "team_corners": {
           "Sunderland AFC": 3.4,
-          "Liverpool FC": 6.4
+          "Liverpool FC": 6.3
         },
         "total_estimate": 9.8,
         "over_9_5_prob": 51.7,
@@ -1690,7 +1791,7 @@
         "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
         "team_shots_estimate": {
           "Sunderland AFC": 10.4,
-          "Liverpool FC": 16.9
+          "Liverpool FC": 16.8
         },
         "team_shots_on_target": {
           "Sunderland AFC": 3.2,
@@ -1698,7 +1799,7 @@
         },
         "suggested_lines": [
           "تسديدات Sunderland AFC: 10.4 (على المرمى: 3.2)",
-          "تسديدات Liverpool FC: 16.9 (على المرمى: 4.8)"
+          "تسديدات Liverpool FC: 16.8 (على المرمى: 4.8)"
         ]
       }
     },
@@ -2279,6 +2380,107 @@
       }
     },
     {
+      "id": "fd_560728",
+      "date": "2027-01-03",
+      "time": "14:00",
+      "league": "الدوري الإنجليزي",
+      "home": "Chelsea FC",
+      "away": "Newcastle United FC",
+      "home_logo": "https://crests.football-data.org/61.png",
+      "away_logo": "https://crests.football-data.org/67.png",
+      "xg_home": 1.77,
+      "xg_away": 1.36,
+      "status": "STRONG_PICK",
+      "status_reason": "ثقة عالية مع فارق فني واضح",
+      "best_pick": "(1X) فرصة مزدوجة",
+      "confidence": 70.2,
+      "fair_odd": 1.43,
+      "min_value_odd": 1.52,
+      "top_score": "1-1",
+      "all_markets": [
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 81.7,
+          "fair_odd": 1.22
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 70.2,
+          "fair_odd": 1.43
+        },
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 62.1,
+          "fair_odd": 1.61
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 61.5,
+          "fair_odd": 1.63
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 60.2,
+          "fair_odd": 1.66
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 52.8,
+          "fair_odd": 1.9
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 47.0,
+          "fair_odd": 2.13
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 39.8,
+          "fair_odd": 2.52
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 38.5,
+          "fair_odd": 2.59
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 29.6,
+          "fair_odd": 3.38
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 23.2,
+          "fair_odd": 4.31
+        }
+      ],
+      "corners_estimate": {
+        "note": "مبني على سجل تاريخي (football-data.co.uk)",
+        "team_corners": {
+          "Chelsea FC": 6.9,
+          "Newcastle United FC": 4.5
+        },
+        "total_estimate": 11.4,
+        "over_9_5_prob": 70.1,
+        "suggested_line": "ركنيات: 11.4 (Over 9.5: 70.1%)"
+      },
+      "player_props_estimate": {
+        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
+        "team_shots_estimate": {
+          "Chelsea FC": 16.5,
+          "Newcastle United FC": 10.2
+        },
+        "team_shots_on_target": {
+          "Chelsea FC": 5.9,
+          "Newcastle United FC": 3.9
+        },
+        "suggested_lines": [
+          "تسديدات Chelsea FC: 16.5 (على المرمى: 5.9)",
+          "تسديدات Newcastle United FC: 10.2 (على المرمى: 3.9)"
+        ]
+      }
+    },
+    {
       "id": "fd_560726",
       "date": "2027-01-02",
       "time": "15:00",
@@ -2287,196 +2489,95 @@
       "away": "Hull City AFC",
       "home_logo": "https://crests.football-data.org/71.png",
       "away_logo": "https://crests.football-data.org/322.png",
-      "xg_home": 0.82,
-      "xg_away": 1.16,
+      "xg_home": 0.98,
+      "xg_away": 1.1,
       "status": "WATCH",
       "status_reason": "مباراة للمتابعة قبل التشكيل الرسمي",
       "best_pick": "أقل من 3.5 هدف",
-      "confidence": 86.1,
-      "fair_odd": 1.16,
-      "min_value_odd": 1.23,
+      "confidence": 84.3,
+      "fair_odd": 1.19,
+      "min_value_odd": 1.26,
       "top_score": "0-1",
       "all_markets": [
         {
           "name": "أقل من 3.5 هدف",
-          "prob": 86.1,
-          "fair_odd": 1.16
+          "prob": 84.3,
+          "fair_odd": 1.19
         },
         {
           "name": "(X2) فرصة مزدوجة",
-          "prob": 74.1,
-          "fair_odd": 1.35
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 68.2,
+          "prob": 68.1,
           "fair_odd": 1.47
         },
         {
-          "name": "كلا الفريقين يسجل (لا)",
-          "prob": 61.6,
-          "fair_odd": 1.62
-        },
-        {
-          "name": "أكثر من 1.5 هدف",
-          "prob": 58.8,
-          "fair_odd": 1.7
+          "name": "أقل من 2.5 هدف",
+          "prob": 65.5,
+          "fair_odd": 1.53
         },
         {
           "name": "(1X) فرصة مزدوجة",
-          "prob": 56.3,
-          "fair_odd": 1.78
+          "prob": 61.9,
+          "fair_odd": 1.61
         },
         {
-          "name": "فوز الضيف (2)",
-          "prob": 43.7,
-          "fair_odd": 2.29
+          "name": "أكثر من 1.5 هدف",
+          "prob": 61.5,
+          "fair_odd": 1.63
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 58.3,
+          "fair_odd": 1.71
         },
         {
           "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 38.4,
-          "fair_odd": 2.6
+          "prob": 41.7,
+          "fair_odd": 2.4
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 38.0,
+          "fair_odd": 2.63
         },
         {
           "name": "أكثر من 2.5 هدف",
-          "prob": 31.8,
-          "fair_odd": 3.15
-        },
-        {
-          "name": "تعادل (X)",
-          "prob": 30.4,
-          "fair_odd": 3.29
+          "prob": 34.5,
+          "fair_odd": 2.9
         },
         {
           "name": "فوز الأرض (1)",
-          "prob": 25.9,
-          "fair_odd": 3.86
+          "prob": 31.9,
+          "fair_odd": 3.14
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 30.1,
+          "fair_odd": 3.33
         }
       ],
       "corners_estimate": {
         "note": "مبني على سجل تاريخي (football-data.co.uk)",
         "team_corners": {
-          "Sunderland AFC": 5.4,
-          "Hull City AFC": 4.1
+          "Sunderland AFC": 5.5,
+          "Hull City AFC": 4.0
         },
-        "total_estimate": 9.6,
-        "over_9_5_prob": 49.1,
-        "suggested_line": "ركنيات: 9.6 (Over 9.5: 49.1%)"
+        "total_estimate": 9.4,
+        "over_9_5_prob": 46.5,
+        "suggested_line": "ركنيات: 9.4 (Over 9.5: 46.5%)"
       },
       "player_props_estimate": {
         "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
         "team_shots_estimate": {
-          "Sunderland AFC": 15.1,
-          "Hull City AFC": 10.6
+          "Sunderland AFC": 14.9,
+          "Hull City AFC": 10.0
         },
         "team_shots_on_target": {
           "Sunderland AFC": 4.6,
-          "Hull City AFC": 3.3
+          "Hull City AFC": 3.2
         },
         "suggested_lines": [
-          "تسديدات Sunderland AFC: 15.1 (على المرمى: 4.6)",
-          "تسديدات Hull City AFC: 10.6 (على المرمى: 3.3)"
-        ]
-      }
-    },
-    {
-      "id": "fd_560724",
-      "date": "2027-01-01",
-      "time": "20:00",
-      "league": "الدوري الإنجليزي",
-      "home": "Leeds United FC",
-      "away": "Everton FC",
-      "home_logo": "https://crests.football-data.org/341.png",
-      "away_logo": "https://crests.football-data.org/62.png",
-      "xg_home": 1.28,
-      "xg_away": 0.94,
-      "status": "WATCH",
-      "status_reason": "مباراة للمتابعة قبل التشكيل الرسمي",
-      "best_pick": "أقل من 3.5 هدف",
-      "confidence": 81.6,
-      "fair_odd": 1.23,
-      "min_value_odd": 1.3,
-      "top_score": "1-0",
-      "all_markets": [
-        {
-          "name": "أقل من 3.5 هدف",
-          "prob": 81.6,
-          "fair_odd": 1.23
-        },
-        {
-          "name": "(1X) فرصة مزدوجة",
-          "prob": 72.7,
-          "fair_odd": 1.38
-        },
-        {
-          "name": "أكثر من 1.5 هدف",
-          "prob": 65.0,
-          "fair_odd": 1.54
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 61.8,
-          "fair_odd": 1.62
-        },
-        {
-          "name": "كلا الفريقين يسجل (لا)",
-          "prob": 56.0,
-          "fair_odd": 1.78
-        },
-        {
-          "name": "(X2) فرصة مزدوجة",
-          "prob": 55.7,
-          "fair_odd": 1.79
-        },
-        {
-          "name": "فوز الأرض (1)",
-          "prob": 44.2,
-          "fair_odd": 2.26
-        },
-        {
-          "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 44.0,
-          "fair_odd": 2.27
-        },
-        {
-          "name": "أكثر من 2.5 هدف",
-          "prob": 38.2,
-          "fair_odd": 2.62
-        },
-        {
-          "name": "تعادل (X)",
-          "prob": 28.4,
-          "fair_odd": 3.52
-        },
-        {
-          "name": "فوز الضيف (2)",
-          "prob": 27.3,
-          "fair_odd": 3.66
-        }
-      ],
-      "corners_estimate": {
-        "note": "مبني على سجل تاريخي (football-data.co.uk)",
-        "team_corners": {
-          "Leeds United FC": 5.6,
-          "Everton FC": 3.9
-        },
-        "total_estimate": 9.5,
-        "over_9_5_prob": 47.8,
-        "suggested_line": "ركنيات: 9.5 (Over 9.5: 47.8%)"
-      },
-      "player_props_estimate": {
-        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
-        "team_shots_estimate": {
-          "Leeds United FC": 15.1,
-          "Everton FC": 10.1
-        },
-        "team_shots_on_target": {
-          "Leeds United FC": 4.4,
-          "Everton FC": 3.3
-        },
-        "suggested_lines": [
-          "تسديدات Leeds United FC: 15.1 (على المرمى: 4.4)",
-          "تسديدات Everton FC: 10.1 (على المرمى: 3.3)"
+          "تسديدات Sunderland AFC: 14.9 (على المرمى: 4.6)",
+          "تسديدات Hull City AFC: 10.0 (على المرمى: 3.2)"
         ]
       }
     },
@@ -2873,70 +2974,70 @@
       "away": "Aston Villa FC",
       "home_logo": "https://crests.football-data.org/62.png",
       "away_logo": "https://crests.football-data.org/58.png",
-      "xg_home": 1.18,
-      "xg_away": 1.29,
+      "xg_home": 1.2,
+      "xg_away": 1.28,
       "status": "WATCH",
       "status_reason": "مباراة للمتابعة قبل التشكيل الرسمي",
       "best_pick": "أقل من 3.5 هدف",
-      "confidence": 76.5,
+      "confidence": 76.2,
       "fair_odd": 1.31,
       "min_value_odd": 1.39,
       "top_score": "1-1",
       "all_markets": [
         {
           "name": "أقل من 3.5 هدف",
-          "prob": 76.5,
+          "prob": 76.2,
           "fair_odd": 1.31
         },
         {
           "name": "أكثر من 1.5 هدف",
-          "prob": 70.6,
-          "fair_odd": 1.42
+          "prob": 70.8,
+          "fair_odd": 1.41
         },
         {
           "name": "(X2) فرصة مزدوجة",
-          "prob": 66.2,
-          "fair_odd": 1.51
+          "prob": 65.4,
+          "fair_odd": 1.53
         },
         {
           "name": "(1X) فرصة مزدوجة",
-          "prob": 60.9,
-          "fair_odd": 1.64
+          "prob": 61.6,
+          "fair_odd": 1.62
         },
         {
           "name": "أقل من 2.5 هدف",
-          "prob": 55.2,
-          "fair_odd": 1.81
+          "prob": 55.0,
+          "fair_odd": 1.82
         },
         {
           "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 50.2,
-          "fair_odd": 1.99
+          "prob": 50.4,
+          "fair_odd": 1.98
         },
         {
           "name": "كلا الفريقين يسجل (لا)",
-          "prob": 49.8,
-          "fair_odd": 2.01
+          "prob": 49.6,
+          "fair_odd": 2.02
         },
         {
           "name": "أكثر من 2.5 هدف",
-          "prob": 44.8,
-          "fair_odd": 2.23
+          "prob": 45.0,
+          "fair_odd": 2.22
         },
         {
           "name": "فوز الضيف (2)",
-          "prob": 39.0,
-          "fair_odd": 2.56
+          "prob": 38.3,
+          "fair_odd": 2.61
         },
         {
           "name": "فوز الأرض (1)",
-          "prob": 33.8,
-          "fair_odd": 2.96
+          "prob": 34.5,
+          "fair_odd": 2.9
         },
         {
           "name": "تعادل (X)",
           "prob": 27.1,
-          "fair_odd": 3.68
+          "fair_odd": 3.69
         }
       ],
       "corners_estimate": {
@@ -2952,16 +3053,16 @@
       "player_props_estimate": {
         "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
         "team_shots_estimate": {
-          "Everton FC": 12.7,
-          "Aston Villa FC": 12.6
+          "Everton FC": 12.8,
+          "Aston Villa FC": 12.7
         },
         "team_shots_on_target": {
           "Everton FC": 4.2,
           "Aston Villa FC": 4.0
         },
         "suggested_lines": [
-          "تسديدات Everton FC: 12.7 (على المرمى: 4.2)",
-          "تسديدات Aston Villa FC: 12.6 (على المرمى: 4.0)"
+          "تسديدات Everton FC: 12.8 (على المرمى: 4.2)",
+          "تسديدات Aston Villa FC: 12.7 (على المرمى: 4.0)"
         ]
       }
     },
@@ -4118,107 +4219,6 @@
       }
     },
     {
-      "id": "fd_560728",
-      "date": "2027-01-03",
-      "time": "14:00",
-      "league": "الدوري الإنجليزي",
-      "home": "Chelsea FC",
-      "away": "Newcastle United FC",
-      "home_logo": "https://crests.football-data.org/61.png",
-      "away_logo": "https://crests.football-data.org/67.png",
-      "xg_home": 1.74,
-      "xg_away": 1.37,
-      "status": "WATCH",
-      "status_reason": "مباراة للمتابعة قبل التشكيل الرسمي",
-      "best_pick": "(1X) فرصة مزدوجة",
-      "confidence": 69.4,
-      "fair_odd": 1.44,
-      "min_value_odd": 1.53,
-      "top_score": "1-1",
-      "all_markets": [
-        {
-          "name": "أكثر من 1.5 هدف",
-          "prob": 81.4,
-          "fair_odd": 1.23
-        },
-        {
-          "name": "(1X) فرصة مزدوجة",
-          "prob": 69.4,
-          "fair_odd": 1.44
-        },
-        {
-          "name": "أقل من 3.5 هدف",
-          "prob": 62.5,
-          "fair_odd": 1.6
-        },
-        {
-          "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 61.3,
-          "fair_odd": 1.63
-        },
-        {
-          "name": "أكثر من 2.5 هدف",
-          "prob": 59.8,
-          "fair_odd": 1.67
-        },
-        {
-          "name": "(X2) فرصة مزدوجة",
-          "prob": 53.7,
-          "fair_odd": 1.86
-        },
-        {
-          "name": "فوز الأرض (1)",
-          "prob": 46.1,
-          "fair_odd": 2.17
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 40.2,
-          "fair_odd": 2.49
-        },
-        {
-          "name": "كلا الفريقين يسجل (لا)",
-          "prob": 38.7,
-          "fair_odd": 2.58
-        },
-        {
-          "name": "فوز الضيف (2)",
-          "prob": 30.3,
-          "fair_odd": 3.3
-        },
-        {
-          "name": "تعادل (X)",
-          "prob": 23.4,
-          "fair_odd": 4.28
-        }
-      ],
-      "corners_estimate": {
-        "note": "مبني على سجل تاريخي (football-data.co.uk)",
-        "team_corners": {
-          "Chelsea FC": 6.8,
-          "Newcastle United FC": 4.5
-        },
-        "total_estimate": 11.3,
-        "over_9_5_prob": 69.1,
-        "suggested_line": "ركنيات: 11.3 (Over 9.5: 69.1%)"
-      },
-      "player_props_estimate": {
-        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
-        "team_shots_estimate": {
-          "Chelsea FC": 16.3,
-          "Newcastle United FC": 10.3
-        },
-        "team_shots_on_target": {
-          "Chelsea FC": 5.7,
-          "Newcastle United FC": 3.9
-        },
-        "suggested_lines": [
-          "تسديدات Chelsea FC: 16.3 (على المرمى: 5.7)",
-          "تسديدات Newcastle United FC: 10.3 (على المرمى: 3.9)"
-        ]
-      }
-    },
-    {
       "id": "fd_559588",
       "date": "2027-01-02",
       "time": "20:00",
@@ -4411,107 +4411,6 @@
       }
     },
     {
-      "id": "fd_560722",
-      "date": "2027-01-02",
-      "time": "17:30",
-      "league": "الدوري الإنجليزي",
-      "home": "AFC Bournemouth",
-      "away": "Aston Villa FC",
-      "home_logo": "https://crests.football-data.org/bournemouth.png",
-      "away_logo": "https://crests.football-data.org/58.png",
-      "xg_home": 1.52,
-      "xg_away": 1.33,
-      "status": "WATCH",
-      "status_reason": "مباراة للمتابعة قبل التشكيل الرسمي",
-      "best_pick": "أقل من 3.5 هدف",
-      "confidence": 68.2,
-      "fair_odd": 1.47,
-      "min_value_odd": 1.56,
-      "top_score": "1-1",
-      "all_markets": [
-        {
-          "name": "أكثر من 1.5 هدف",
-          "prob": 77.6,
-          "fair_odd": 1.29
-        },
-        {
-          "name": "أقل من 3.5 هدف",
-          "prob": 68.2,
-          "fair_odd": 1.47
-        },
-        {
-          "name": "(1X) فرصة مزدوجة",
-          "prob": 66.6,
-          "fair_odd": 1.5
-        },
-        {
-          "name": "(X2) فرصة مزدوجة",
-          "prob": 58.1,
-          "fair_odd": 1.72
-        },
-        {
-          "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 57.4,
-          "fair_odd": 1.74
-        },
-        {
-          "name": "أكثر من 2.5 هدف",
-          "prob": 54.1,
-          "fair_odd": 1.85
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 45.9,
-          "fair_odd": 2.18
-        },
-        {
-          "name": "كلا الفريقين يسجل (لا)",
-          "prob": 42.6,
-          "fair_odd": 2.34
-        },
-        {
-          "name": "فوز الأرض (1)",
-          "prob": 41.7,
-          "fair_odd": 2.4
-        },
-        {
-          "name": "فوز الضيف (2)",
-          "prob": 33.2,
-          "fair_odd": 3.01
-        },
-        {
-          "name": "تعادل (X)",
-          "prob": 24.9,
-          "fair_odd": 4.02
-        }
-      ],
-      "corners_estimate": {
-        "note": "مبني على سجل تاريخي (football-data.co.uk)",
-        "team_corners": {
-          "AFC Bournemouth": 6.2,
-          "Aston Villa FC": 5.0
-        },
-        "total_estimate": 11.2,
-        "over_9_5_prob": 68.1,
-        "suggested_line": "ركنيات: 11.2 (Over 9.5: 68.1%)"
-      },
-      "player_props_estimate": {
-        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
-        "team_shots_estimate": {
-          "AFC Bournemouth": 16.4,
-          "Aston Villa FC": 11.4
-        },
-        "team_shots_on_target": {
-          "AFC Bournemouth": 5.4,
-          "Aston Villa FC": 3.9
-        },
-        "suggested_lines": [
-          "تسديدات AFC Bournemouth: 16.4 (على المرمى: 5.4)",
-          "تسديدات Aston Villa FC: 11.4 (على المرمى: 3.9)"
-        ]
-      }
-    },
-    {
       "id": "fd_559585",
       "date": "2027-01-03",
       "time": "19:45",
@@ -4604,6 +4503,107 @@
         "suggested_lines": [
           "تسديدات Racing Club de Lens على المرمى: متوقع 4.1+",
           "تسديدات Paris Saint-Germain FC على المرمى: متوقع 3.2+"
+        ]
+      }
+    },
+    {
+      "id": "fd_560722",
+      "date": "2027-01-02",
+      "time": "17:30",
+      "league": "الدوري الإنجليزي",
+      "home": "AFC Bournemouth",
+      "away": "Aston Villa FC",
+      "home_logo": "https://crests.football-data.org/bournemouth.png",
+      "away_logo": "https://crests.football-data.org/58.png",
+      "xg_home": 1.57,
+      "xg_away": 1.32,
+      "status": "WATCH",
+      "status_reason": "مباراة للمتابعة قبل التشكيل الرسمي",
+      "best_pick": "(1X) فرصة مزدوجة",
+      "confidence": 67.8,
+      "fair_odd": 1.48,
+      "min_value_odd": 1.57,
+      "top_score": "1-1",
+      "all_markets": [
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 78.2,
+          "fair_odd": 1.28
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 67.8,
+          "fair_odd": 1.48
+        },
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 67.4,
+          "fair_odd": 1.48
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 57.9,
+          "fair_odd": 1.73
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 56.7,
+          "fair_odd": 1.76
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 55.0,
+          "fair_odd": 1.82
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 45.0,
+          "fair_odd": 2.22
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 43.2,
+          "fair_odd": 2.32
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 42.1,
+          "fair_odd": 2.38
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 32.1,
+          "fair_odd": 3.12
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 24.6,
+          "fair_odd": 4.06
+        }
+      ],
+      "corners_estimate": {
+        "note": "مبني على سجل تاريخي (football-data.co.uk)",
+        "team_corners": {
+          "AFC Bournemouth": 6.2,
+          "Aston Villa FC": 5.0
+        },
+        "total_estimate": 11.3,
+        "over_9_5_prob": 69.1,
+        "suggested_line": "ركنيات: 11.3 (Over 9.5: 69.1%)"
+      },
+      "player_props_estimate": {
+        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
+        "team_shots_estimate": {
+          "AFC Bournemouth": 16.6,
+          "Aston Villa FC": 11.4
+        },
+        "team_shots_on_target": {
+          "AFC Bournemouth": 5.5,
+          "Aston Villa FC": 3.9
+        },
+        "suggested_lines": [
+          "تسديدات AFC Bournemouth: 16.6 (على المرمى: 5.5)",
+          "تسديدات Aston Villa FC: 11.4 (على المرمى: 3.9)"
         ]
       }
     }
