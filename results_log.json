@@ -1076,5 +1076,38 @@
     "confidence": 68.0,
     "fair_odd": 1.47,
     "min_value_odd": 1.56
+  },
+  {
+    "id": "fd_560734",
+    "date": "2027-01-07",
+    "league": "الدوري الإنجليزي",
+    "match": "Manchester United FC vs Newcastle United FC",
+    "status": "STRONG_PICK",
+    "best_pick": "(1X) فرصة مزدوجة",
+    "confidence": 75.6,
+    "fair_odd": 1.32,
+    "min_value_odd": 1.4
+  },
+  {
+    "id": "fd_558460",
+    "date": "2027-01-07",
+    "league": "الدوري الإيطالي",
+    "match": "US Sassuolo Calcio vs Udinese Calcio",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 77.9,
+    "fair_odd": 1.28,
+    "min_value_odd": 1.36
+  },
+  {
+    "id": "fd_558463",
+    "date": "2027-01-07",
+    "league": "الدوري الإيطالي",
+    "match": "SSC Napoli vs Cagliari Calcio",
+    "status": "WATCH",
+    "best_pick": "أقل من 3.5 هدف",
+    "confidence": 72.2,
+    "fair_odd": 1.39,
+    "min_value_odd": 1.47
   }
 ]

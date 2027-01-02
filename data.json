@@ -1,15 +1,15 @@
 {
-  "updated_at": "2027-01-01 18:40:46",
+  "updated_at": "2027-01-02 06:40:18",
   "date": "2027-01-03",
   "summary": {
-    "total": 56,
+    "total": 58,
     "max_matches": 80,
     "strong_picks": 29,
-    "watch": 27,
+    "watch": 29,
     "skip": 0,
     "sources": {
       "csv_ratings": true,
-      "football_data": 56,
+      "football_data": 58,
       "thesportsdb": 0,
       "openligadb": 0
     }
@@ -1017,107 +1017,6 @@
         "suggested_lines": [
           "تسديدات Villarreal CF: 12.7 (على المرمى: 4.9)",
           "تسديدات Sevilla FC: 11.0 (على المرمى: 3.4)"
-        ]
-      }
-    },
-    {
-      "id": "fd_560724",
-      "date": "2027-01-01",
-      "time": "20:00",
-      "league": "الدوري الإنجليزي",
-      "home": "Leeds United FC",
-      "away": "Everton FC",
-      "home_logo": "https://crests.football-data.org/341.png",
-      "away_logo": "https://crests.football-data.org/62.png",
-      "xg_home": 1.33,
-      "xg_away": 0.92,
-      "status": "STRONG_PICK",
-      "status_reason": "ثقة عالية مع فارق فني واضح",
-      "best_pick": "أقل من 3.5 هدف",
-      "confidence": 81.0,
-      "fair_odd": 1.23,
-      "min_value_odd": 1.3,
-      "top_score": "1-0",
-      "all_markets": [
-        {
-          "name": "أقل من 3.5 هدف",
-          "prob": 81.0,
-          "fair_odd": 1.23
-        },
-        {
-          "name": "(1X) فرصة مزدوجة",
-          "prob": 74.1,
-          "fair_odd": 1.35
-        },
-        {
-          "name": "أكثر من 1.5 هدف",
-          "prob": 65.7,
-          "fair_odd": 1.52
-        },
-        {
-          "name": "أقل من 2.5 هدف",
-          "prob": 61.0,
-          "fair_odd": 1.64
-        },
-        {
-          "name": "كلا الفريقين يسجل (لا)",
-          "prob": 55.8,
-          "fair_odd": 1.79
-        },
-        {
-          "name": "(X2) فرصة مزدوجة",
-          "prob": 53.8,
-          "fair_odd": 1.86
-        },
-        {
-          "name": "فوز الأرض (1)",
-          "prob": 46.1,
-          "fair_odd": 2.17
-        },
-        {
-          "name": "كلا الفريقين يسجل (نعم)",
-          "prob": 44.2,
-          "fair_odd": 2.26
-        },
-        {
-          "name": "أكثر من 2.5 هدف",
-          "prob": 39.0,
-          "fair_odd": 2.56
-        },
-        {
-          "name": "تعادل (X)",
-          "prob": 28.0,
-          "fair_odd": 3.58
-        },
-        {
-          "name": "فوز الضيف (2)",
-          "prob": 25.9,
-          "fair_odd": 3.87
-        }
-      ],
-      "corners_estimate": {
-        "note": "مبني على سجل تاريخي (football-data.co.uk)",
-        "team_corners": {
-          "Leeds United FC": 5.6,
-          "Everton FC": 3.9
-        },
-        "total_estimate": 9.5,
-        "over_9_5_prob": 47.8,
-        "suggested_line": "ركنيات: 9.5 (Over 9.5: 47.8%)"
-      },
-      "player_props_estimate": {
-        "note": "إحصاءات فريق تاريخية (CSV) — ليس تسديدات لاعب بعينه",
-        "team_shots_estimate": {
-          "Leeds United FC": 15.0,
-          "Everton FC": 9.9
-        },
-        "team_shots_on_target": {
-          "Leeds United FC": 4.4,
-          "Everton FC": 3.3
-        },
-        "suggested_lines": [
-          "تسديدات Leeds United FC: 15.0 (على المرمى: 4.4)",
-          "تسديدات Everton FC: 9.9 (على المرمى: 3.3)"
         ]
       }
     },
@@ -2189,6 +2088,102 @@
         "suggested_lines": [
           "تسديدات Le Mans FC على المرمى: متوقع 4.2+",
           "تسديدات Olympique Lyonnais على المرمى: متوقع 2.4+"
+        ]
+      }
+    },
+    {
+      "id": "fd_560734",
+      "date": "2027-01-07",
+      "time": "20:00",
+      "league": "الدوري الإنجليزي",
+      "home": "Manchester United FC",
+      "away": "Newcastle United FC",
+      "home_logo": "https://crests.football-data.org/66.png",
+      "away_logo": "https://crests.football-data.org/67.png",
+      "xg_home": 1.56,
+      "xg_away": 1.0,
+      "status": "STRONG_PICK",
+      "status_reason": "ثقة عالية مع فارق فني واضح",
+      "best_pick": "(1X) فرصة مزدوجة",
+      "confidence": 75.6,
+      "fair_odd": 1.32,
+      "min_value_odd": 1.4,
+      "top_score": "1-0",
+      "all_markets": [
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 75.6,
+          "fair_odd": 1.32
+        },
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 74.6,
+          "fair_odd": 1.34
+        },
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 72.4,
+          "fair_odd": 1.38
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 53.0,
+          "fair_odd": 1.89
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 50.2,
+          "fair_odd": 1.99
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 50.2,
+          "fair_odd": 1.99
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 49.8,
+          "fair_odd": 2.01
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 49.7,
+          "fair_odd": 2.01
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 47.0,
+          "fair_odd": 2.13
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 25.4,
+          "fair_odd": 3.94
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 24.3,
+          "fair_odd": 4.12
+        }
+      ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "Manchester United FC": 5.3,
+          "Newcastle United FC": 3.0
+        },
+        "total_estimate": 8.3,
+        "suggested_line": "الركنيات المتوقعة: 8.3 (أقل من 9.5)"
+      },
+      "player_props_estimate": {
+        "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
+        "team_shots_estimate": {
+          "Manchester United FC": 12.2,
+          "Newcastle United FC": 6.9
+        },
+        "suggested_lines": [
+          "تسديدات Manchester United FC على المرمى: متوقع 4.2+",
+          "تسديدات Newcastle United FC على المرمى: متوقع 2.4+"
         ]
       }
     },
@@ -3451,6 +3446,102 @@
       }
     },
     {
+      "id": "fd_558460",
+      "date": "2027-01-07",
+      "time": "17:30",
+      "league": "الدوري الإيطالي",
+      "home": "US Sassuolo Calcio",
+      "away": "Udinese Calcio",
+      "home_logo": "https://crests.football-data.org/471.png",
+      "away_logo": "https://crests.football-data.org/115.png",
+      "xg_home": 1.26,
+      "xg_away": 1.14,
+      "status": "WATCH",
+      "status_reason": "مباراة للمتابعة قبل التشكيل الرسمي",
+      "best_pick": "أقل من 3.5 هدف",
+      "confidence": 77.9,
+      "fair_odd": 1.28,
+      "min_value_odd": 1.36,
+      "top_score": "1-1",
+      "all_markets": [
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 77.9,
+          "fair_odd": 1.28
+        },
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 69.1,
+          "fair_odd": 1.45
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 66.7,
+          "fair_odd": 1.5
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 60.9,
+          "fair_odd": 1.64
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 57.0,
+          "fair_odd": 1.75
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 51.3,
+          "fair_odd": 1.95
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 48.7,
+          "fair_odd": 2.05
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 43.0,
+          "fair_odd": 2.33
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 39.1,
+          "fair_odd": 2.56
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 33.3,
+          "fair_odd": 3.01
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 27.6,
+          "fair_odd": 3.62
+        }
+      ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "US Sassuolo Calcio": 4.3,
+          "Udinese Calcio": 3.4
+        },
+        "total_estimate": 7.7,
+        "suggested_line": "الركنيات المتوقعة: 7.7 (أقل من 9.5)"
+      },
+      "player_props_estimate": {
+        "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
+        "team_shots_estimate": {
+          "US Sassuolo Calcio": 9.8,
+          "Udinese Calcio": 7.9
+        },
+        "suggested_lines": [
+          "تسديدات US Sassuolo Calcio على المرمى: متوقع 3.4+",
+          "تسديدات Udinese Calcio على المرمى: متوقع 2.7+"
+        ]
+      }
+    },
+    {
       "id": "fd_558469",
       "date": "2027-01-03",
       "time": "14:00",
@@ -4508,6 +4599,102 @@
         "suggested_lines": [
           "تسديدات Fulham FC على المرمى: متوقع 3.7+",
           "تسديدات Tottenham Hotspur FC على المرمى: متوقع 3.1+"
+        ]
+      }
+    },
+    {
+      "id": "fd_558463",
+      "date": "2027-01-07",
+      "time": "19:45",
+      "league": "الدوري الإيطالي",
+      "home": "SSC Napoli",
+      "away": "Cagliari Calcio",
+      "home_logo": "https://crests.football-data.org/113.png",
+      "away_logo": "https://crests.football-data.org/104.png",
+      "xg_home": 1.5,
+      "xg_away": 1.17,
+      "status": "WATCH",
+      "status_reason": "مباراة للمتابعة قبل التشكيل الرسمي",
+      "best_pick": "أقل من 3.5 هدف",
+      "confidence": 72.2,
+      "fair_odd": 1.39,
+      "min_value_odd": 1.47,
+      "top_score": "1-1",
+      "all_markets": [
+        {
+          "name": "أكثر من 1.5 هدف",
+          "prob": 74.5,
+          "fair_odd": 1.34
+        },
+        {
+          "name": "أقل من 3.5 هدف",
+          "prob": 72.2,
+          "fair_odd": 1.39
+        },
+        {
+          "name": "(1X) فرصة مزدوجة",
+          "prob": 70.3,
+          "fair_odd": 1.42
+        },
+        {
+          "name": "(X2) فرصة مزدوجة",
+          "prob": 55.2,
+          "fair_odd": 1.81
+        },
+        {
+          "name": "كلا الفريقين يسجل (نعم)",
+          "prob": 53.5,
+          "fair_odd": 1.87
+        },
+        {
+          "name": "أقل من 2.5 هدف",
+          "prob": 50.2,
+          "fair_odd": 1.99
+        },
+        {
+          "name": "أكثر من 2.5 هدف",
+          "prob": 49.8,
+          "fair_odd": 2.01
+        },
+        {
+          "name": "كلا الفريقين يسجل (لا)",
+          "prob": 46.5,
+          "fair_odd": 2.15
+        },
+        {
+          "name": "فوز الأرض (1)",
+          "prob": 44.7,
+          "fair_odd": 2.24
+        },
+        {
+          "name": "فوز الضيف (2)",
+          "prob": 29.6,
+          "fair_odd": 3.38
+        },
+        {
+          "name": "تعادل (X)",
+          "prob": 25.6,
+          "fair_odd": 3.91
+        }
+      ],
+      "corners_estimate": {
+        "note": "تقدير استرشادي بدون بيانات ركنيات رسمية",
+        "team_corners": {
+          "SSC Napoli": 5.1,
+          "Cagliari Calcio": 3.5
+        },
+        "total_estimate": 8.6,
+        "suggested_line": "الركنيات المتوقعة: 8.6 (أقل من 9.5)"
+      },
+      "player_props_estimate": {
+        "note": "تقدير استرشادي بدون بيانات لاعبين رسمية",
+        "team_shots_estimate": {
+          "SSC Napoli": 11.7,
+          "Cagliari Calcio": 8.1
+        },
+        "suggested_lines": [
+          "تسديدات SSC Napoli على المرمى: متوقع 4.1+",
+          "تسديدات Cagliari Calcio على المرمى: متوقع 2.8+"
         ]
       }
     },
